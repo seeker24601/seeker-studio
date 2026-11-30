@@ -1,0 +1,178 @@
+{
+  "schema_version": "1.0",
+  "updated": "2026-11-30",
+  "studio": {
+    "name": "Seeker Studio",
+    "url": "https://seeker-studio.games/",
+    "description": "Independent studio making AI-powered tabletop RPGs, free BYOK desktop and web tools, Obsidian wiki builders, AI companions, and DeepSeek Harness agent plugins.",
+    "links": {
+      "github": "https://github.com/seeker24601",
+      "discord": "https://discord.gg/dkSZ6PjmrR",
+      "itch": "https://seeker-studio.itch.io/",
+      "kofi": "https://ko-fi.com/seekerstudio",
+      "support": "https://seeker-studio.games/support"
+    }
+  },
+  "discovery": {
+    "llms_txt": "https://seeker-studio.games/llms.txt",
+    "llms_full_txt": "https://seeker-studio.games/llms-full.txt",
+    "sitemap": "https://seeker-studio.games/sitemap.xml",
+    "catalog": "https://seeker-studio.games/catalog.json"
+  },
+  "items": [
+    {
+      "id": "seekers-of-the-deep",
+      "code": "G-01",
+      "name": "Seekers of the Deep",
+      "category": "games",
+      "status": "in-development",
+      "summary": "A tabletop RPG with an AI game master and voiced companions, set in worlds adapted from books or original adventures.",
+      "url": "https://seeker-studio.games/games#seekers-of-the-deep",
+      "tags": ["tabletop-rpg", "ai-game-master", "narrative-rpg", "knave"]
+    },
+    {
+      "id": "sword-and-sorcery",
+      "code": "G-02",
+      "name": "Sword & Sorcery",
+      "category": "games",
+      "status": "alpha",
+      "platforms": ["web"],
+      "summary": "A solo fantasy RPG with an AI game master that plays by the 5e SRD 5.2 rules, with character creation, dice rolls and turn-based combat.",
+      "url": "https://seeker-studio.games/sword-sorcery",
+      "play_url": "https://swordsorcery.app/",
+      "tags": ["fantasy-rpg", "5e-srd", "ai-game-master", "solo-rpg", "turn-based-combat"]
+    },
+    {
+      "id": "markshot",
+      "code": "T-01",
+      "name": "MarkShot",
+      "category": "tools",
+      "status": "available",
+      "price": "free",
+      "platforms": ["web"],
+      "summary": "Mark up a screenshot with numbered callouts and notes so an AI coding agent knows exactly what to fix.",
+      "url": "https://seeker-studio.games/markshot/",
+      "tags": ["screenshot-annotator", "ai-coding-agents", "claude-code", "cursor", "codex"]
+    },
+    {
+      "id": "lockbox",
+      "code": "T-02",
+      "name": "Lockbox",
+      "category": "tools",
+      "status": "available",
+      "price": "free",
+      "platforms": ["macos-arm64", "windows-x64"],
+      "summary": "An app that locks your private files in one password-protected encrypted vault using native macOS AES-256 disk images or Windows BitLocker.",
+      "url": "https://seeker-studio.games/lockbox/",
+      "downloads": {
+        "macos_arm64": "https://seeker-studio.games/downloads/Lockbox-0.2.9-macos-arm64.zip",
+        "windows_x64": "https://seeker-studio.games/downloads/Lockbox-0.1.2-windows-x64.zip"
+      },
+      "tags": ["encryption", "encrypted-vault", "security", "macos", "windows", "bitlocker"]
+    },
+    {
+      "id": "deslopifier",
+      "code": "T-03",
+      "name": "Deslopifier",
+      "category": "tools",
+      "status": "in-development",
+      "platforms": ["web", "api"],
+      "summary": "Find stock AI phrasing in a draft and rewrite it without changing the meaning.",
+      "url": "https://seeker-studio.games/#deslopifier",
+      "tags": ["writing", "editing", "ai-slop"]
+    },
+    {
+      "id": "ackshually",
+      "code": "T-04",
+      "name": "Ackshually...",
+      "category": "tools",
+      "status": "available",
+      "price": "free",
+      "platforms": ["macos-arm64"],
+      "summary": "A macOS menu-bar app that listens to calls and videos and fact-checks spoken claims against your local notes or the web in real time.",
+      "url": "https://seeker-studio.games/ackshually",
+      "downloads": {
+        "macos_arm64": "https://seeker-studio.games/downloads/Ackshually-0.1.2-macos-arm64.zip"
+      },
+      "tags": ["fact-checking", "macos", "byok", "obsidian", "menu-bar-app"]
+    },
+    {
+      "id": "atelier",
+      "code": "T-05",
+      "name": "Atelier-1111",
+      "category": "tools",
+      "status": "available",
+      "price": "free",
+      "license": "MIT",
+      "platforms": ["windows-x64", "macos-arm64", "macos-x64"],
+      "summary": "A free, open-source BYOK desktop AI image and video studio supporting OpenRouter, OpenAI, Google, xAI, fal, Replicate, Black Forest Labs, Luma, ByteDance, Prodia, Higgsfield, and WaveSpeed.",
+      "url": "https://seeker-studio.games/atelier/",
+      "repo": "https://github.com/seeker24601/Atelier-1111",
+      "tags": ["ai-image-generator", "ai-video", "byok", "desktop-app", "open-source", "openrouter"]
+    },
+    {
+      "id": "ai-connections",
+      "code": "T-06",
+      "name": "AI Connections",
+      "category": "tools",
+      "status": "available",
+      "price": "free",
+      "license": "MIT",
+      "platforms": ["node-22+"],
+      "summary": "Open-source library built on the Vercel AI SDK for BYOK text, image, video, and local AI models, plus preview product MCP server scaffolding.",
+      "url": "https://seeker-studio.games/ai-connections/",
+      "install_url": "https://seeker-studio.games/ai-connections/install/",
+      "llms_txt": "https://seeker-studio.games/ai-connections/llms.txt",
+      "repo": "https://github.com/seeker24601/ai-connections",
+      "npm": "https://www.npmjs.com/package/ai-connections",
+      "tags": ["byok", "mcp", "vercel-ai-sdk", "npm", "coding-agents", "open-source"]
+    },
+    {
+      "id": "vaultkeeper",
+      "code": "T-07",
+      "name": "Vaultkeeper",
+      "category": "tools",
+      "status": "available",
+      "price": "free",
+      "platforms": ["web"],
+      "summary": "Free browser app that reads any long text and builds a linked, passage-cited Obsidian vault wiki using your own API key, local model, or Claude/ChatGPT subscription.",
+      "url": "https://seeker-studio.games/vaultkeeper/",
+      "tags": ["obsidian", "wiki-builder", "knowledge-base", "byok", "citations"]
+    },
+    {
+      "id": "deckr",
+      "code": "C-01",
+      "name": "Deckr",
+      "category": "companions",
+      "status": "coming-soon",
+      "platforms": ["macos"],
+      "summary": "A desktop app with collectible AI companions that sit on your screen and help with research, files, and the web.",
+      "url": "https://deckr.sh/",
+      "tags": ["ai-companions", "desktop-app", "local-first"]
+    },
+    {
+      "id": "sillytavern",
+      "code": "C-02",
+      "name": "sillytavern",
+      "category": "companions",
+      "status": "available",
+      "platforms": ["sillytavern"],
+      "summary": "A visual novel theme extension for SillyTavern, with full-height chat and redesigned menus.",
+      "url": "https://github.com/seeker24601/SillyTavern-seeker",
+      "repo": "https://github.com/seeker24601/SillyTavern-seeker",
+      "tags": ["sillytavern", "extension", "visual-novel", "theme"]
+    },
+    {
+      "id": "dsh-plugins",
+      "code": "P-01..P-07",
+      "name": "DeepSeek Harness Plugins",
+      "category": "plugins",
+      "status": "available",
+      "platforms": ["deepseek-harness"],
+      "summary": "Seven plugins for DeepSeek Harness: Vault, Board, Skillpress, Skillcard, Themes, Catalog, and YouTube backdrop.",
+      "url": "https://seeker-studio.games/plugins",
+      "repo": "https://github.com/seeker24601/dsh-plugins",
+      "tags": ["deepseek-harness", "agent-plugins", "obsidian", "skill-cards"]
+    }
+  ]
+}

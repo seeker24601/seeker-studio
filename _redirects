@@ -1,0 +1,2 @@
+# Permanent redirect for the former Lockbox page URL.
+/lockbox.html /lockbox/ 301

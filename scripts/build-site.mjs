@@ -8,7 +8,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const repoOnly = new Set([
   '.git', '.gitignore', '.gitlab-ci.yml', '.nojekyll', '.wrangler',
-  'AGENTS.md', 'README.md', 'CNAME', 'dist', 'node_modules', 'scripts', 'wrangler.toml',
+  'AGENTS.md', 'README.md', 'CNAME', 'dist', 'lockbox.html', 'node_modules', 'scripts', 'worker.js', 'wrangler.toml',
 ]);
 
 rmSync(dist, { recursive: true, force: true });

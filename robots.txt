@@ -1,0 +1,42 @@
+# Seeker Studio — Search Engine & AI Agent Crawler Policy
+# Agent documentation: https://seeker-studio.games/llms.txt
+# Full reference: https://seeker-studio.games/llms-full.txt
+# Machine-readable catalog: https://seeker-studio.games/catalog.json
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: *
+Allow: /
+Disallow: /downloads/
+Disallow: /ai-connections/downloads/
+Disallow: /vaultkeeper/app/
+
+Sitemap: https://seeker-studio.games/sitemap.xml

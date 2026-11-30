@@ -130,7 +130,7 @@
   }
 
   async function addMissingSlides() {
-    const response = await fetch('tools.html');
+    const response = await fetch('/tools');
     if (!response.ok) return;
     const page = new DOMParser().parseFromString(await response.text(), 'text/html');
     const cards = [...page.querySelectorAll('.catalogue-card')];

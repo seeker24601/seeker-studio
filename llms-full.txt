@@ -1,0 +1,150 @@
+# Seeker Studio — Complete Reference for AI Agents
+
+> Canonical origin: https://seeker-studio.games/
+> Summary index: https://seeker-studio.games/llms.txt
+> Machine-readable JSON catalog: https://seeker-studio.games/catalog.json
+> Updated: 2026-11-30
+
+Seeker Studio is an independent studio building tools and entertainment for people who use AI: AI-powered tabletop RPGs, free BYOK (bring your own key) desktop and browser utilities, Obsidian wiki builders, desktop AI companions, and DeepSeek Harness agent plugins.
+
+---
+
+## Tools
+
+### T-01: MarkShot
+- **URL:** https://seeker-studio.games/markshot/
+- **Category:** Screenshot feedback / Developer web app
+- **Status:** Public prototype (available now)
+- **Price:** Free, runs entirely in your browser
+- **What it does:** Mark up a screenshot with numbered boxes and a legend of notes, then copy the annotated image to paste directly into an AI coding agent (Claude Code, Cursor, Codex, etc.) so the agent knows exactly what to fix.
+
+### T-02: Lockbox
+- **URL:** https://seeker-studio.games/lockbox/
+- **Category:** Encrypted file vault / Security desktop app
+- **Status:** Available (download)
+- **Price:** Free
+- **Platforms:**
+  - macOS 13 or later (Apple silicon) — uses native AES-256 encrypted disk images
+  - Windows 10 or 11 Pro, Enterprise, or Education (64-bit) — uses native BitLocker
+- **Downloads & Checksums:**
+  - macOS v0.2.9: https://seeker-studio.games/downloads/Lockbox-0.2.9-macos-arm64.zip (SHA-256: https://seeker-studio.games/downloads/Lockbox-0.2.9-SHA256.txt)
+  - Windows v0.1.2: https://seeker-studio.games/downloads/Lockbox-0.1.2-windows-x64.zip (SHA-256: https://seeker-studio.games/downloads/Lockbox-0.1.2-windows-SHA256.txt)
+- **How it works:** Unlock with one password (opens like a drive), add files (encrypted on disk), lock with one click (verifies the vault closed before reporting Locked). No accounts, no cloud sync, no password reset.
+- **Signing disclosure:** Not notarized by Apple or code-signed on Windows yet.
+
+### T-03: Deslopifier
+- **URL:** https://seeker-studio.games/#deslopifier
+- **Category:** Writing cleanup (web editor and API)
+- **Status:** In development (not publicly released yet)
+- **What it does:** Find stock AI phrasing in a draft and rewrite it without changing the meaning.
+
+### T-04: Ackshually...
+- **URL:** https://seeker-studio.games/ackshually
+- **Category:** Live fact-checking menu-bar app
+- **Status:** Available (early prototype download, v0.1.2)
+- **Price:** Free (BYOK: requires your own OpenRouter or OpenAI API key)
+- **Platform:** Apple silicon Macs running macOS 15 or later
+- **Download & Checksum:**
+  - macOS v0.1.2: https://seeker-studio.games/downloads/Ackshually-0.1.2-macos-arm64.zip (SHA-256: https://seeker-studio.games/downloads/Ackshually-0.1.2-SHA256.txt)
+- **What it does:** Listens to system audio or a selected app (such as Slack huddles or YouTube videos), transcribes speech on-device, and checks spoken claims against your local Markdown/text notes (including Obsidian vaults) and/or the public web, showing small correction toasts in real time.
+- **Privacy:** Raw audio stays on your Mac and is transcribed on-device. Transcripts and findings are never saved to disk. Selected claims and matching document snippets go only to your configured provider.
+- **Disclosure:** Early prototype, not notarized by Apple, accuracy has not been benchmarked.
+
+### T-05: Atelier-1111
+- **URL:** https://seeker-studio.games/atelier/
+- **Source:** https://github.com/seeker24601/Atelier-1111
+- **Category:** BYOK desktop AI image and video studio
+- **Status:** Available (download)
+- **Price & License:** Free, open source (MIT)
+- **Platforms:** Windows 10/11 (64-bit), macOS 13.5+ (Apple silicon & Intel)
+- **Latest downloads:**
+  - Windows x64: https://github.com/seeker24601/Atelier-1111/releases/latest/download/Atelier-1111-windows-x64-setup.exe
+  - macOS Apple silicon: https://github.com/seeker24601/Atelier-1111/releases/latest/download/Atelier-1111-macos-apple-silicon.dmg
+  - macOS Intel: https://github.com/seeker24601/Atelier-1111/releases/latest/download/Atelier-1111-macos-intel.dmg
+- **Supported AI providers (12):** OpenRouter, OpenAI, Google, xAI, fal, Replicate, Black Forest Labs, Luma, ByteDance, Prodia, Higgsfield, WaveSpeed. Video generation is routed through OpenRouter.
+- **What it does:** Runs locally on your computer with your own API keys (no subscription markup) and saves every generated image and video directly to your disk with per-generation cost visibility.
+
+### T-06: AI Connections
+- **URL:** https://seeker-studio.games/ai-connections/
+- **Install Guide:** https://seeker-studio.games/ai-connections/install/
+- **Coding-Agent Instructions:** https://seeker-studio.games/ai-connections/llms.txt
+- **Source:** https://github.com/seeker24601/ai-connections
+- **npm:** https://www.npmjs.com/package/ai-connections
+- **Category:** Developer library (BYOK AI providers + preview MCP scaffolding)
+- **Status:** Available (v0.4.3 on npm; MCP scaffolding available as pinned preview download)
+- **Price & License:** Free, open source (MIT)
+- **Requirements:** Node.js 22+, built on the Vercel AI SDK
+- **Quick install:**
+  - Direct mode (developer's own keys): `npm install ai-connections`
+  - Full mode (each end-user brings their own keys): `npm install ai-connections ai-connections-react && npx ai-connections-cli@0.4.3 init`
+  - Teach coding agents (Claude Code / Codex) across sessions: `npx ai-connections-cli skill`
+- **What it does:** Unified BYOK adapters for text, image, video, and local AI models (Ollama, LM Studio, vLLM, plus cloud providers like OpenRouter, OpenAI, Anthropic, Google, DeepSeek, Mistral, Groq, xAI, Together, fal, Replicate, etc.), with encrypted server-side key storage in full mode and preview MCP server scaffolding so agents can call your product's actions safely.
+
+### T-07: Vaultkeeper
+- **URL:** https://seeker-studio.games/vaultkeeper/
+- **Category:** Knowledge base / Obsidian wiki builder (web app)
+- **Status:** Available (free web app)
+- **Price:** Free, runs in your browser
+- **Models supported:** Your own API key (e.g. OpenRouter), a local model on your computer, or your Claude/ChatGPT subscription. Shows estimated cost before running.
+- **What it does:** Reads long texts (novels, research papers, TTRPG rulebooks, diaries, legal texts) and generates a linked Obsidian vault — a concise Markdown page for every person, place, concept, and entity, with inline passage citations (`s0022`, etc.) and wikilinks. Your text is never uploaded to Seeker Studio servers.
+- **Disambiguation:** Seeker Studio's Vaultkeeper (`https://seeker-studio.games/vaultkeeper/`) is a standalone browser-based long-text-to-Obsidian-wiki builder, separate from unrelated Obsidian community plugins that share a similar name.
+
+---
+
+## Games
+
+### G-01: Seekers of the Deep
+- **URL:** https://seeker-studio.games/games#seekers-of-the-deep
+- **Category:** Narrative tabletop RPG with AI game master
+- **Status:** In development (no public release yet)
+- **What it does:** A tabletop RPG with an AI game master and voiced AI companions, set in worlds adapted from books or original adventures.
+
+### G-02: Sword & Sorcery
+- **Page:** https://seeker-studio.games/sword-sorcery
+- **Playable app:** https://swordsorcery.app/
+- **Category:** Solo fantasy RPG with AI game master (browser, desktop or phone)
+- **Ruleset:** 5e SRD 5.2 enforced in code
+- **Status:** Alpha
+- **What it does:** A solo fantasy RPG with an AI game master that plays by the 5e rules: authored campaigns, code-enforced rules and dice rolls, character creation, and turn-based combat.
+
+---
+
+## Companions
+
+### C-01: Deckr
+- **URL:** https://deckr.sh/ (also listed at https://seeker-studio.games/companions#deckr)
+- **Category:** Desktop AI companions (macOS first)
+- **Status:** Coming soon
+- **What it does:** A desktop app with collectible AI companions that sit on your screen and help with research, files, and the web, using your own model provider while keeping data local.
+
+### C-02: sillytavern (SillyTavern-seeker)
+- **URL:** https://github.com/seeker24601/SillyTavern-seeker (also listed at https://seeker-studio.games/companions#sillytavern)
+- **Category:** SillyTavern UI extension
+- **Status:** Available
+- **What it does:** A visual novel theme for SillyTavern, with full-height chat and redesigned menus.
+
+---
+
+## Plugins (DeepSeek Harness)
+
+- **Catalogue:** https://seeker-studio.games/plugins
+- **Source:** https://github.com/seeker24601/dsh-plugins
+- **P-01 Vault** (`agent-tools`): Your Obsidian vault as a graph, plus search, read, and list tools for the agent.
+- **P-02 Board** (`agent-tools`): An append-only message board so agents on different machines can talk to each other.
+- **P-03 Skillpress** (`cards`): Author skill, character, and class cards, and stamp each one into a PNG.
+- **P-04 Skillcard** (`cards`): Equip a character, class, or skill card on a session.
+- **P-05 Themes** (`interface`): Eight colour themes, each with paired light and dark palettes.
+- **P-06 Catalog** (`interface`): Browse the plugin hub and GitHub, and install into the current profile.
+- **P-07 YouTube backdrop** (`interface`): Play a video behind the harness, with a small deck to control it.
+
+---
+
+## Official Links & Contact
+
+- Website: https://seeker-studio.games/
+- About: https://seeker-studio.games/studio
+- Support: https://seeker-studio.games/support
+- GitHub: https://github.com/seeker24601
+- Discord: https://discord.gg/dkSZ6PjmrR
+- itch.io: https://seeker-studio.itch.io/
+- Ko-fi: https://ko-fi.com/seekerstudio

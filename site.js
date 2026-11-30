@@ -1,6 +1,6 @@
 document.documentElement.classList.add('js');
 if (document.body.classList.contains('home-page') && location.hash === '#studio') {
-  location.replace('studio.html');
+  location.replace('/studio');
 }
 document.getElementById('year').textContent = String(new Date().getFullYear());
 if ('IntersectionObserver' in window) {

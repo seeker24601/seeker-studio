@@ -1,8 +1,10 @@
-# Cloudflare serves the site as static files. Deploy with `npx wrangler deploy` from this folder;
-# the build step copies the public files into dist/ first.
+# Cloudflare serves the site as static files with a small edge worker for
+# canonical 301 redirects (www -> apex, .html -> clean URLs) and agent discovery.
+# Deploy with `npx wrangler deploy` from this folder; the build step copies public files into dist/ first.
 name = "seeker-studio"
+main = "worker.js"
 compatibility_date = "2026-09-01"
-workers_dev = true
+workers_dev = false
 routes = [
   { pattern = "seeker-studio.games", custom_domain = true },
   { pattern = "www.seeker-studio.games", custom_domain = true },
@@ -13,3 +15,17 @@ command = "node scripts/build-site.mjs"
 
 [assets]
 directory = "./dist"
+binding = "ASSETS"
+run_worker_first = [
+  "/*",
+  "!/assets/*",
+  "!/downloads/*",
+  "!/ai-connections/downloads/*",
+  "!/atelier/fonts/*",
+  "!/atelier/logos/*",
+  "!/vaultkeeper/assets/*",
+  "!/vaultkeeper/fonts/*",
+  "!/vaultkeeper/pdfjs/*",
+  "!/*.css",
+  "!/*.js",
+]

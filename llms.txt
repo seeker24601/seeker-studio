@@ -1,0 +1,46 @@
+# Seeker Studio
+
+> Seeker Studio (https://seeker-studio.games/) is an independent studio building AI-powered tabletop RPGs, free BYOK desktop and web tools, Obsidian wiki builders, AI companions, and DeepSeek Harness agent plugins.
+
+## Agent & Machine-Readable Endpoints
+
+- [Full Reference (llms-full.txt)](https://seeker-studio.games/llms-full.txt): Single-file handbook covering every product, platform, install command, download URL, supported AI provider, license, and privacy model.
+- [Structured Catalog (catalog.json)](https://seeker-studio.games/catalog.json): Machine-readable JSON catalog of every Seeker Studio game, tool, companion, and plugin.
+- [AI Connections Agent Instructions](https://seeker-studio.games/ai-connections/llms.txt): Direct setup instructions for coding agents integrating BYOK or MCP with `ai-connections`.
+- [Sitemap (sitemap.xml)](https://seeker-studio.games/sitemap.xml): Canonical URL index for all public pages.
+
+Content negotiation: Send `Accept: text/markdown` to any studio or product page to receive clean Markdown directly, or `Accept: application/json` to `/` or `/tools` to receive `catalog.json`.
+
+## Pages
+
+- [Home](https://seeker-studio.games/): Featured games, tools, companions, and plugins.
+- [Tools](https://seeker-studio.games/tools): Complete tools catalogue.
+- [Games](https://seeker-studio.games/games): Tabletop and fantasy RPGs with AI game masters.
+- [Companions](https://seeker-studio.games/companions): Desktop AI companions and SillyTavern extensions.
+- [Plugins](https://seeker-studio.games/plugins): DeepSeek Harness agent plugins (Vault, Board, Skillpress, Skillcard, Themes, Catalog, YouTube backdrop).
+- [About Seeker Studio](https://seeker-studio.games/studio): Studio overview and community links.
+- [Support](https://seeker-studio.games/support): Ko-fi and crypto tips.
+
+## Standalone Tools & Libraries
+
+- [Atelier-1111](https://seeker-studio.games/atelier/): Free, open-source (MIT) BYOK desktop AI image and video studio for Windows and macOS supporting 12 providers (OpenRouter, OpenAI, Google, xAI, fal, Replicate, Black Forest Labs, Luma, ByteDance, Prodia, Higgsfield, WaveSpeed).
+- [AI Connections](https://seeker-studio.games/ai-connections/): Open-source (MIT) npm library (`ai-connections`) built on the Vercel AI SDK for BYOK text, image, video, and local AI models, plus preview MCP server scaffolding (`npx ai-connections-cli skill`).
+  - [Installation Guide](https://seeker-studio.games/ai-connections/install/): Agent-assisted and manual BYOK and MCP setup.
+- [Vaultkeeper](https://seeker-studio.games/vaultkeeper/): Free browser app that reads any long text and generates a linked, passage-cited Obsidian vault / wiki using your own API key, local model, or Claude/ChatGPT subscription.
+- [MarkShot](https://seeker-studio.games/markshot/): Free browser-based screenshot annotator with numbered callouts and legends for pasting visual feedback into AI coding agents (Claude Code, Cursor, Codex).
+- [Lockbox](https://seeker-studio.games/lockbox/): Free encrypted file vault app for Apple silicon macOS (AES-256 disk images) and Windows 10/11 Pro (BitLocker).
+- [Ackshually...](https://seeker-studio.games/ackshually): Free macOS menu-bar app (Apple silicon, macOS 15+) that listens to calls and videos and fact-checks spoken claims against your local notes or the public web.
+
+## Games & Companions
+
+- **Seekers of the Deep** (in development): Tabletop RPG with an AI game master and voiced companions, set in original adventures or worlds adapted from books.
+- [Sword & Sorcery](https://seeker-studio.games/sword-sorcery) (alpha, playable at https://swordsorcery.app/): Solo fantasy RPG with an AI game master that enforces 5e SRD 5.2 rules in code, with character creation, dice rolls, and turn-based combat.
+- **Deckr** (coming soon, https://deckr.sh/): Desktop app with collectible AI companions for research, files, and the web.
+- **sillytavern** (available, https://github.com/seeker24601/SillyTavern-seeker): Visual novel theme extension for SillyTavern with full-height chat and redesigned menus.
+
+## Links
+
+- GitHub: https://github.com/seeker24601
+- Discord: https://discord.gg/dkSZ6PjmrR
+- itch.io: https://seeker-studio.itch.io/
+- Ko-fi: https://ko-fi.com/seekerstudio
