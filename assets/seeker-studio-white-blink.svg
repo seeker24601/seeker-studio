@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254" width="1254" height="1254" role="img" aria-labelledby="title">
+<title id="title">Seeker Studio blinking eye</title>
+<defs>
+<clipPath id="lids"><path d="M135 626 Q626 75 1119 626 Q626 1150 135 626 Z"><animate attributeName="d" dur="4.8s" repeatCount="indefinite" keyTimes="0;0.89;0.92;0.934;0.98;1" values="M135 626 Q626 75 1119 626 Q626 1150 135 626 Z;M135 626 Q626 75 1119 626 Q626 1150 135 626 Z;M135 626 Q626 693 1119 626 Q626 693 135 626 Z;M135 626 Q626 693 1119 626 Q626 693 135 626 Z;M135 626 Q626 75 1119 626 Q626 1150 135 626 Z;M135 626 Q626 75 1119 626 Q626 1150 135 626 Z"/></path></clipPath>
+<filter id="pencil" x="-5%" y="-5%" width="110%" height="110%">
+<feTurbulence type="fractalNoise" baseFrequency=".10" numOctaves="3" seed="7" result="grain"/>
+<feDisplacementMap in="SourceGraphic" in2="grain" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+</filter></defs>
+<rect width="1254" height="1254" fill="#000"/>
+<g fill="none" stroke="white" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#pencil)">
+<g clip-path="url(#lids)">
+<circle cx="626" cy="626" r="179"/>
+<path d="M626 487 Q642 602 765 626 Q648 643 626 765 Q606 647 487 626 Q605 605 626 487 Z"/>
+<path d="M326 626 H487 M765 626 H929 M626 350 V487 M626 765 V891"/>
+</g>
+<path d="M626 352 L626 220 M626 888 L626 1020"><animate attributeName="d" dur="4.8s" repeatCount="indefinite" keyTimes="0;0.89;0.92;0.934;0.98;1" values="M626 352 L626 220 M626 888 L626 1020;M626 352 L626 220 M626 888 L626 1020;M626 659.5 L626 659.5 M626 659.5 L626 659.5;M626 659.5 L626 659.5 M626 659.5 L626 659.5;M626 352 L626 220 M626 888 L626 1020;M626 352 L626 220 M626 888 L626 1020"/></path>
+<path d="M135 626 Q626 75 1119 626 Q626 1150 135 626 Z"><animate attributeName="d" dur="4.8s" repeatCount="indefinite" keyTimes="0;0.89;0.92;0.934;0.98;1" values="M135 626 Q626 75 1119 626 Q626 1150 135 626 Z;M135 626 Q626 75 1119 626 Q626 1150 135 626 Z;M135 626 Q626 693 1119 626 Q626 693 135 626 Z;M135 626 Q626 693 1119 626 Q626 693 135 626 Z;M135 626 Q626 75 1119 626 Q626 1150 135 626 Z;M135 626 Q626 75 1119 626 Q626 1150 135 626 Z"/></path></g></svg>
