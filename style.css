@@ -62,7 +62,7 @@ nav a:hover,nav a[aria-current=page]{background-size:100% 2px}
 .doors a:hover,.doors a:focus-visible{background-size:100% 100%;color:var(--paper);padding-left:14px;outline-offset:0}
 .doors a:hover .code,.doors a:hover .door-count,.doors a:focus-visible .code,.doors a:focus-visible .door-count{color:var(--rule)}
 .doors a:hover .arrow{transform:translateX(-6px);color:var(--signal)}
-.hero-mark{position:relative;justify-self:end;width:min(62vw,860px);margin-right:calc(var(--gutter) * -1 - 8vw);opacity:.55}
+.hero-mark{position:relative;justify-self:end;width:min(62vw,860px);margin-right:calc(var(--gutter) * -1 - 8vw)}
 .hero-mark img{width:100%;height:auto}
 
 /* Parts */
