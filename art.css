@@ -58,22 +58,61 @@ html:has(.art-view[open]){overflow:hidden}
 .art-frame:has(.art-range:focus-visible) .art-divider::before{background:var(--signal)}
 .art-frame:has(.art-range:focus-visible) .art-divider::after{background:var(--signal)}
 .art-cast{background:var(--paper-2);padding:clamp(16px,2.4vw,32px) clamp(12px,2vw,28px) 0}
+/* The fantasy sprites are painted for a black page. */
+.art-cast--dark{background:#000;padding-bottom:clamp(16px,2.4vw,32px)}
 /* An enlarged close-up with sharp square edges. */
 .art-crisp{image-rendering:pixelated}
 .art-index a:hover .is-pixel img{transform:none}
+/* The road scene: a canvas over the still picture it replaces, sized by art-road.js so its pixels stay square. */
+.road-stage canvas{position:absolute;image-rendering:pixelated}
+.road-stage.is-live img{visibility:hidden}
 /* Picture index at the top of the page: one tile per section. */
 .art-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px}
 .art-index a{display:block}
 .art-index-pic{display:block;aspect-ratio:3/2;overflow:hidden}
 .art-index-pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
 .art-index a:hover .art-index-pic img{transform:scale(1.03)}
-.art-index-pic--stickers{display:grid;grid-template-columns:repeat(2,minmax(0,24%));place-content:center;gap:6%;background:#18121b}
-.art-index-pic--stickers img{width:100%;height:auto}
+.art-index-pic--icons{display:grid;grid-template-columns:repeat(2,minmax(0,24%));place-content:center;gap:6%;background:var(--paper-2)}
+.art-index-pic--icons img{width:100%;height:auto}
 .art-index-name{display:block;margin-top:10px;font:clamp(16px,1.5vw,21px)/1.1 var(--display);text-transform:uppercase;letter-spacing:-.01em}
 .art-index a:hover .art-index-name{color:var(--signal)}
 .art-index a:focus-visible{outline:2px solid var(--signal);outline-offset:4px}
 .art-index a:first-child{grid-column:1/-1}
 .art-index a:first-child .art-index-pic{aspect-ratio:2/1}
+/* The 2D art tile fades through six pictures from both of its projects, four seconds each, with no script.
+   The first picture is the base layer. Each later one fades in over the one before and is dropped once the next
+   covers it; the last fades out to show the first again. Hovering or focusing the tile pauses it. */
+.art-index-pic--cycle{position:relative}
+.art-index-pic--cycle img{position:absolute;inset:0}
+.art-index-pic--cycle img+img{opacity:0;animation:art-cycle 24s infinite}
+.art-index-pic--cycle img:nth-child(2){animation-delay:4s}
+.art-index-pic--cycle img:nth-child(3){animation-delay:8s}
+.art-index-pic--cycle img:nth-child(4){animation-delay:12s}
+.art-index-pic--cycle img:nth-child(5){animation-delay:16s}
+.art-index-pic--cycle img:nth-child(6){animation-delay:20s;animation-name:art-cycle-last}
+.art-index a:hover .art-index-pic--cycle img,.art-index a:focus-visible .art-index-pic--cycle img{animation-play-state:paused}
+@keyframes art-cycle{0%{opacity:0}4%,20.8%{opacity:1}20.9%,100%{opacity:0}}
+@keyframes art-cycle-last{0%{opacity:0}4%,16.7%{opacity:1}20.7%,100%{opacity:0}}
+/* The 2D art section holds more than one project and shows one at a time. The tabs are labels for two hidden
+   radio buttons, so they work with the keyboard and without JavaScript. */
+.art-projects{position:relative;display:flex;flex-direction:column;gap:clamp(32px,4vw,56px);scroll-margin-top:0}
+.art-project-pick{position:absolute;top:0;left:0;opacity:0;pointer-events:none}
+.art-project-tabs{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;gap:4px clamp(20px,3vw,40px);padding:14px 0 0;background:var(--paper);border-bottom:1px solid var(--rule)}
+.art-project-tabs label{margin-bottom:-1px;padding-bottom:12px;border-bottom:3px solid transparent;color:var(--ink-2);font:clamp(18px,2vw,28px)/1.1 var(--display);text-transform:uppercase;letter-spacing:-.01em;cursor:pointer;scroll-margin-top:24px}
+.art-project-tabs label:hover{color:var(--ink)}
+#pick-visual-novel:checked~.art-project-tabs label[for="pick-visual-novel"],#pick-sword-sorcery:checked~.art-project-tabs label[for="pick-sword-sorcery"]{color:var(--ink);border-bottom-color:var(--signal)}
+#pick-visual-novel:focus-visible~.art-project-tabs label[for="pick-visual-novel"],#pick-sword-sorcery:focus-visible~.art-project-tabs label[for="pick-sword-sorcery"]{outline:2px solid var(--signal);outline-offset:4px}
+.art-project{display:none;flex-direction:column;gap:clamp(40px,5vw,72px)}
+#pick-visual-novel:checked~#project-visual-novel,#pick-sword-sorcery:checked~#project-sword-sorcery{display:flex}
+.art-project>.part-intro{margin-bottom:0}
+.art-project>.part-intro a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.art-project>.part-intro a:hover{color:var(--signal)}
+/* Pictures of different shapes in one row, trimmed to the same shape. */
+.art-grid--crop img{aspect-ratio:3/4;object-fit:cover}
+/* Interface pieces: a tall card beside two wide strips. */
+.art-ui{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:24px 10px;align-items:start}
+.art-ui img{display:block;width:100%;height:auto}
+.art-ui-side{display:flex;flex-direction:column;gap:24px}
 /* Two bodies of work in one section: each has its art, then its own process. */
 .art-part{display:flex;flex-direction:column;gap:clamp(40px,5vw,72px);scroll-margin-top:24px}
 .art-part+.art-part{padding-top:clamp(40px,5vw,72px);border-top:2px solid var(--ink)}
@@ -91,12 +130,12 @@ html:has(.art-view[open]){overflow:hidden}
 .art-made .cs-copy a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .art-made .cs-copy a:hover{color:var(--signal)}
 .art-made h4{margin:0;font:clamp(17px,1.4vw,20px)/1.1 var(--display);text-transform:uppercase;letter-spacing:-.01em;color:var(--ink)}
-/* Stickers are shown on the dark card they were drawn for. Five were drawn with a thicker pen;
-   --s shows them smaller, so every line in the row has the same thickness. */
-.art-icons{--gap:clamp(12px,1.6vw,24px);--unit:calc((100% - 8*var(--gap))/6.28);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--gap);padding:clamp(24px,4vw,56px);background:#18121b}
+/* Five icons were drawn with a thicker pen; --s shows them smaller, so every line in the row
+   has the same thickness. */
+.art-icons{--gap:clamp(12px,1.6vw,24px);--unit:calc((100% - 8*var(--gap))/6.28);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--gap);padding:clamp(24px,4vw,56px)}
 .art-icons .art-open{flex:none;width:calc(var(--unit)*var(--s,1))}
 .art-icons img{display:block;width:100%;height:auto}
-.art-tile{background:#18121b;padding:clamp(16px,2.4vw,32px)}
+.art-tile{padding:clamp(16px,2.4vw,32px)}
 .cs-page .art-tile img{width:auto;height:clamp(120px,12vw,180px);max-width:100%;margin:0 auto;object-fit:contain}
 @media (max-width:900px){
   .art-step,.art-step--wide .art-step-copy{grid-template-columns:minmax(0,1fr)}
@@ -107,10 +146,10 @@ html:has(.art-view[open]){overflow:hidden}
   .art-index a:first-child{grid-column:auto}
   .art-index a:first-child .art-index-pic{aspect-ratio:3/2}
   .art-grid{--art-cols:2}
-  /* Larger stickers on phones; the set wraps over three rows. */
+  /* Larger icons on phones; the set wraps over three rows. */
   .art-icons{--unit:calc((100% - 4*var(--gap))/2.3)}
   .art-grid--2,.art-grid--full{--art-cols:1}
   /* A third picture on its own row takes the full width. */
   .art-grid>.cs-pic:nth-child(3):last-child{grid-column:1/-1}
 }
-@media (prefers-reduced-motion:reduce){.art-index-pic img{transition:none}.art-index a:hover .art-index-pic img{transform:none}}
+@media (prefers-reduced-motion:reduce){.art-index-pic--cycle img+img{animation:none}.art-index-pic img{transition:none}.art-index a:hover .art-index-pic img{transform:none}}

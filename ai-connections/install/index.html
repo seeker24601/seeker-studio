@@ -86,7 +86,7 @@ npx ai-connections-cli@0.4.3 init</pre></div>
 <div class="section-head"><h2 id="mcp-install-title">Manual MCP setup</h2><p>Create an MCP server for your product. Its tools call your existing app services.</p></div>
 <div class="win release-note"><div class="win-title"><span>MCP preview</span></div><div class="win-body">
 <p>This preview is built from source commit <code>5aec076</code>. It includes the CLI source and its MIT licence.</p>
-<p>The package's internal version is <code>0.4.3</code>; its MCP changes are distributed through this pinned download, ahead of the npm release.</p>
+<p>The internal package version still reads <code>0.4.3</code> because the MCP command ships in this pinned tarball ahead of the next npm release.</p>
 <p><a href="../downloads/ai-connections-cli-mcp-5aec076.tgz">Download the MCP preview</a> · <a href="../downloads/mcp-5aec076.json">Build details and checksum</a></p>
 </div></div>
 <ol>
@@ -100,7 +100,7 @@ npx --no-install ai-connections mcp</pre></div>
 <div class="code-block"><button class="copy" type="button" data-copy="code-mcp-verify" hidden>Copy</button><pre id="code-mcp-verify">cd ai-connections/mcp
 npm install
 npm run verify</pre></div>
-<p>The starter exposes <code>product_status</code> with <code>ready: false</code>. Passing verification proves the connection; product actions still need wiring.</p></li>
+<p>The starter template exposes <code>product_status</code> with <code>ready: false</code>. A passing check confirms the server runs, and you still need to wire up your product's real actions.</p></li>
 <li><p>Edit the generated files to connect your product.</p>
 <div class="table-scroll" role="region" aria-label="Generated files to edit" tabindex="0"><table class="files">
 <thead><tr><th scope="col">File</th><th scope="col">Your integration</th></tr></thead>

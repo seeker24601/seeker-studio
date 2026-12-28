@@ -1,4 +1,4 @@
-# Seeker Studio — Complete Reference for AI Agents
+# Seeker Studio: Complete Reference for AI Agents
 
 > Canonical origin: https://seeker-studio.games/
 > Summary index: https://seeker-studio.games/llms.txt
@@ -24,8 +24,8 @@ Seeker Studio is an independent studio building tools and entertainment for peop
 - **Status:** Available (download)
 - **Price:** Free
 - **Platforms:**
-  - macOS 13 or later (Apple silicon) — uses native AES-256 encrypted disk images
-  - Windows 10 or 11 Pro, Enterprise, or Education (64-bit) — uses native BitLocker
+  - macOS 13 or later (Apple silicon), using native AES-256 encrypted disk images
+  - Windows 10 or 11 Pro, Enterprise, or Education (64-bit), using native BitLocker
 - **Downloads & Checksums:**
   - macOS v0.2.9: https://seeker-studio.games/downloads/Lockbox-0.2.9-macos-arm64.zip (SHA-256: https://seeker-studio.games/downloads/Lockbox-0.2.9-SHA256.txt)
   - Windows v0.1.2: https://seeker-studio.games/downloads/Lockbox-0.1.2-windows-x64.zip (SHA-256: https://seeker-studio.games/downloads/Lockbox-0.1.2-windows-SHA256.txt)
@@ -86,7 +86,7 @@ Seeker Studio is an independent studio building tools and entertainment for peop
 - **Status:** Available (free web app)
 - **Price:** Free, runs in your browser
 - **Models supported:** Your own API key (e.g. OpenRouter), a local model on your computer, or your Claude/ChatGPT subscription. Shows estimated cost before running.
-- **What it does:** Reads long texts (novels, research papers, TTRPG rulebooks, diaries, legal texts) and generates a linked Obsidian vault — a concise Markdown page for every person, place, concept, and entity, with inline passage citations (`s0022`, etc.) and wikilinks. Your text is never uploaded to Seeker Studio servers.
+- **What it does:** Reads long texts (novels, research papers, TTRPG rulebooks, diaries, legal texts) and generates a linked Obsidian vault, with a concise Markdown page for every person, place, concept, and entity, inline passage citations (`s0022`, etc.), and wikilinks. Your text is never uploaded to Seeker Studio servers.
 - **Disambiguation:** Seeker Studio's Vaultkeeper (`https://seeker-studio.games/vaultkeeper/`) is a standalone browser-based long-text-to-Obsidian-wiki builder, separate from unrelated Obsidian community plugins that share a similar name.
 
 ### T-08: PixelForge
@@ -151,11 +151,11 @@ Seeker Studio is an independent studio building tools and entertainment for peop
 ## Art
 
 - **Page:** https://seeker-studio.games/art
-- All the art is AI-generated or AI-assisted and guided by the studio, then cleaned up with scripts.
-- **A-01 2D art:** Backgrounds and character sprites for a visual novel project. The sprites start from silhouette guides given to Midjourney and are finished as paper cutouts.
-- **A-02 Pixel art:** Scenes and cars for a road trip game, rebuilt on an even pixel grid with a small number of colours.
-- **A-03 Stickers:** Nine icon buttons for a visual novel project, drawn like diary stickers.
-- **A-04 Animation:** A paper-doll sprite for a game concept, cut into jointed pieces and animated in code on a canvas. Its own page at https://seeker-studio.games/animation has live demos: a jointed walk and a six-drawing flip-book walk, springs for the skirt and hair, expressions mixed from small face patches, blinking, and an idle talking loop. 29 bones, 57 layers, 53 images under 500 KB.
+- All art is AI-generated or AI-assisted, directed by Seeker Studio and cleaned up with custom scripts.
+- **A-01 2D art:** Shown per project, with a switch between the two. Visual novel: Backgrounds and character sprites for a visual novel project. Sprites start from silhouette guides fed into Midjourney and are finished as paper cutouts. Sword & Sorcery: painted artwork from Midjourney with a pixel-art interface, a nod to older computer RPGs, nostalgic and dark without being grimdark. The paintings are smooth and the game dithers their fades and shadows at runtime. Shown with a dithered city and character picture, a hero portrait, a creature, a royal hall, interface pieces, five homeland backgrounds and four ready-made characters.
+- **A-02 Pixel art:** Scenes and cars for a road trip game, rebuilt on an even pixel grid with a small shared palette. The scene plays as a layered scrolling animation with turning wheels, fading through dawn, day, sunset and night.
+- **A-03 Icons:** Nine icon buttons for a visual novel project, drawn like Korean diary stickers (dakku).
+- **A-04 Animation:** A paper-doll sprite for a game concept, cut into jointed pieces and animated in code on canvas. Its own page at https://seeker-studio.games/animation has live demos: a jointed walk and a six-drawing flip-book walk, spring physics for the skirt and hair, expressions mixed from small face patches, blinking, and an idle talking loop. 29 bones, 57 layers, 53 images under 500 KB.
 
 ---
 

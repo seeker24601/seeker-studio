@@ -1,15 +1,12 @@
 /* Sword & Sorcery page. The studio's colours, type, rail sections, plates and footer.
    Every section is the same row: copy on the left, one picture on the right, body text one size.
-   The game shows through its key art and its wordmark. The wordmark copies the live game's
-   .ss-logo rules (swordsorcery.app) exactly, using the fonts from sword-sorcery.css. */
+   The game shows through its key art and its wordmark, the game's own pixel artwork
+   (assets/sword-sorcery/wordmark.svg), sized as the game sizes it: 3.65 times --ss-logo-size wide. */
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* Wordmark, as on the live game */
-.ss-logo{--ss-logo-size:clamp(56px,9vw,128px);display:inline-flex;flex-direction:column;align-items:flex-start;line-height:.66;margin:0;-webkit-user-select:none;user-select:none}
-.ss-logo-row{display:flex;align-items:baseline;white-space:nowrap}
-.ss-logo-word{font-family:SwordWordmark,serif;font-weight:400;font-size:var(--ss-logo-size);line-height:inherit;color:#f3ead0}
-.ss-logo-amp{font-family:SwordAmp,serif;font-weight:700;font-size:calc(var(--ss-logo-size) * .554);line-height:inherit;color:#e8862c;margin-left:.1em}
-.ss-logo-word--sorcery{margin-left:calc(var(--ss-logo-size) * .93)}
+.ss-logo{--ss-logo-size:clamp(56px,9vw,128px);margin:0;-webkit-user-select:none;user-select:none}
+.ss-logo img{display:block;width:calc(var(--ss-logo-size) * 3.65);max-width:100%;height:auto}
 
 /* Hero: the game's landing video behind the wordmark and hook, masked so it fades into the page.
    The poster is also the box's background, so reduced motion and no-video still show the art. */
@@ -24,7 +21,7 @@
 .ss-hero-copy .ss-crumbs{margin-bottom:auto}
 .ss-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
 .ss-crumbs>a.label:hover{color:var(--signal)}
-.ss-hero .ss-logo{text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.ss-hero .ss-logo img{filter:drop-shadow(0 2px 18px rgba(0,0,0,.55))}
 .ss-intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;margin-top:clamp(24px,3vw,36px)}
 .ss-hero .pitch{text-shadow:0 1px 12px rgba(0,0,0,.6)}
 .ss-intro .pitch{max-width:34ch}
@@ -121,9 +118,6 @@
 
 /* Making it: the art, then a hero card and a scene title from the game, small, as examples. */
 .ss-visuals{display:flex;flex-direction:column;gap:clamp(24px,3vw,36px)}
-.ss-ui{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:0 8px;align-items:start;margin:0}
-.ss-ui img{display:block;width:100%;height:auto}
-.ss-ui-side{display:flex;flex-direction:column;gap:14px}
 
 /* Three pieces of art as one picture */
 .ss-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px;background:none}

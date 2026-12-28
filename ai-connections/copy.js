@@ -83,7 +83,7 @@ if (model && keyLine) {
         b.textContent = key
         keyLine.append('Reads ', b, ' from the environment.')
       } else {
-        keyLine.textContent = 'No key: it runs on your own machine.'
+        keyLine.textContent = 'No API key needed. Runs locally on your machine.'
       }
     })
   }

@@ -47,11 +47,11 @@
 <div class="part-body cs-stack">
 <div class="lb-cols">
 <div class="cs-copy">
-<p>I needed somewhere on my own computer to keep prompts and API keys behind a password. I tried VeraCrypt and Cryptomator, but they were more complex than what I was trying to do.</p>
-<p>A password-protected ZIP is simpler still, but anyone can read its file names, and every file you open is extracted as a readable copy.</p>
+<p>I wanted a simple place on my own machine to keep prompts and API keys behind a password. I tried VeraCrypt and Cryptomator, and both felt like overkill for what I needed.</p>
+<p>A password-protected ZIP is simpler, except anyone can still read the file names, and opening a file extracts an unencrypted copy to disk.</p>
 </div>
 <div class="cs-copy">
-<p>Mac and Windows already have the encryption, in encrypted disk images and BitLocker, but using it by hand means creating, opening and ejecting a disk yourself. Lockbox does only the part I needed: pick a folder, set a password, add files, lock. I use it myself, on both Windows and Mac.</p>
+<p>macOS and Windows already ship with solid encryption in encrypted disk images and BitLocker, though using them by hand means creating, mounting and ejecting volumes yourself. Lockbox wraps just the parts I wanted so you can pick a folder, set a password, drop files in and lock it. I use it myself on both Mac and Windows.</p>
 </div>
 </div>
 <figure class="cs-fig lb-steps">
@@ -59,7 +59,7 @@
 <li>Create Volume</li><li>Choose an encrypted file container</li><li>Choose a standard or hidden volume</li><li>Pick where the file goes</li><li>Choose an encryption algorithm and hash</li><li>Set the volume size</li><li>Set a password</li><li>Choose a filesystem</li><li>Move the mouse to gather randomness</li><li>Format</li><li>Pick a drive slot and mount</li><li>Copy files in</li><li>Dismount</li>
 </ol><p class="lb-count" aria-hidden="true"><span>steps</span></p></div>
 <div><h3>Cryptomator</h3><ol>
-<li>Add a vault</li><li>Name it</li><li>Choose where it’s stored</li><li>Skip or set the expert settings</li><li>Set a password</li><li>Choose whether to make a recovery key</li><li>Unlock</li><li>Reveal the drive</li><li>Copy files in</li><li>Lock</li>
+<li>Add a vault</li><li>Name it</li><li>Choose where it's stored</li><li>Skip or set the expert settings</li><li>Set a password</li><li>Choose whether to make a recovery key</li><li>Unlock</li><li>Reveal the drive</li><li>Copy files in</li><li>Lock</li>
 </ol><p class="lb-count" aria-hidden="true"><span>steps</span></p></div>
 <div class="lb-this"><h3>Lockbox</h3><ol>
 <li>Create Lockbox</li><li>Pick a folder and set a password</li><li>Add files</li><li>Lock, or close the window</li>
@@ -74,14 +74,14 @@
 <div class="part-body cs-stack">
 <div class="cs-row">
 <div class="cs-copy">
-<p>Lockbox started as a Mac app. AI agents wrote most of the code from prompts I wrote: what to build and what to leave out, how to test it, and the workflows that let them catch and fix their own bugs.</p>
-<p>Each system does the encryption, and Lockbox only drives it. It was built around the Mac’s encrypted disk images, and I never accounted for needing it on Windows too. Windows doesn’t have them, so the Windows version is a workaround on BitLocker, almost a separate app, with the same behaviour and wording. Both pass the password on standard input, so it never appears in arguments, settings or logs.</p>
+<p>Lockbox started on Mac. AI agents wrote most of the code from specs I gave them, covering what to build, what to leave out, how to test it and how to verify their own fixes.</p>
+<p>The OS handles the actual encryption and Lockbox just drives it. I originally designed everything around macOS encrypted disk images without planning for Windows. Because Windows doesn't have an equivalent, the Windows port wraps BitLocker instead, making it basically a separate app under the hood with the same UI and behaviour. Both versions pass your password over standard input so it never shows up in command-line arguments, settings or logs.</p>
 </div>
 <figure class="cs-fig cs-flow lb-arch">
 <p class="cs-flow-key" aria-hidden="true"><span class="cs-k-app"><i class="cs-mark"></i>Lockbox</span><span class="lb-k-sys"><i class="cs-mark"></i>Your system</span></p>
 <div><h3>Mac</h3><ol class="cs-steps">
 <li class="cs-node cs-k-app"><i class="cs-mark" aria-hidden="true"></i><b>Lockbox</b><span>SwiftUI app</span></li>
-<li class="cs-node cs-k-sys"><i class="cs-mark" aria-hidden="true"></i><b>hdiutil</b><span>Apple’s disk image tool</span></li>
+<li class="cs-node cs-k-sys"><i class="cs-mark" aria-hidden="true"></i><b>hdiutil</b><span>Apple's disk image tool</span></li>
 <li class="cs-node cs-k-sys"><i class="cs-mark" aria-hidden="true"></i><b>Encrypted disk image</b><span>AES-256, APFS sparse bundle</span></li>
 </ol></div>
 <div><h3>Windows</h3><ol class="cs-steps">
@@ -93,9 +93,9 @@
 </figure>
 </div>
 <div class="cs-lessons">
-<div><h4>Testing</h4><p>Unit tests cover the logic, but locking only counts if it works on a real disk. On the Mac, scripts quit the app, close its Finder window and crash it with a vault open. On Windows, tests create, unlock and lock real BitLocker vaults.</p></div>
-<div><h4>Review</h4><p>On the day of the first Windows release, two AI agents reviewed every source file of both apps, and each finding was confirmed in the code before it was fixed. One fix broke Windows 0.1.1, which couldn’t create or unlock vaults. The BitLocker tests caught it, and 0.1.2 replaced it the same day.</p></div>
-<div><h4>In hindsight</h4><p>I’d decide which systems an app has to run on before designing it. With Windows in the plan from the start, I’d have looked for an approach that works on both and built one app.</p></div></div>
+<div><h4>Testing</h4><p>Unit tests cover the logic, though locking only counts if it works on a real disk. On Mac, test scripts quit the app, close the Finder window and force-crash it with a vault open. On Windows, they create, unlock and lock real BitLocker vaults.</p></div>
+<div><h4>Review</h4><p>On the day Windows 0.1.0 shipped, two AI agents audited every source file in both apps, and I checked each finding in the code before fixing it. One of those fixes broke Windows 0.1.1 so it couldn't create or unlock vaults. The BitLocker tests caught the regression, and 0.1.2 replaced it the same day.</p></div>
+<div><h4>In hindsight</h4><p>Next time I'll pick every target OS up front. If Windows had been in the plan from day one, I would have looked for a cross-platform approach and built a single app.</p></div></div>
 </div>
 </section>
 
@@ -104,29 +104,29 @@
 <div class="part-body cs-stack">
 <div class="lb-choices">
 <div class="cs-copy">
-<p>Lockbox keeps a folder and a password, and leaves out or hands to the system everything else. Each of those choices keeps it simple but has a downside.</p>
+<p>Lockbox deliberately skips most features and hands encryption off to the OS. That keeps the app small, with a few obvious trade-offs.</p>
 </div>
 <figure class="cs-fig lb-out">
 <table>
 <thead><tr><th scope="col">Choice</th><th scope="col">What you get</th><th scope="col">Downside</th></tr></thead>
 <tbody>
-<tr><th scope="row">No accounts or cloud sync</th><td>Nothing to sign up for. The vault is a file on your computer.</td><td>You back it up yourself, by copying the file while it’s locked.</td></tr>
-<tr><th scope="row">No password recovery</th><td>The password is the only way in.</td><td>Forget it and the files are gone.</td></tr>
-<tr><th scope="row">The system’s own encryption</th><td>No settings, and no encryption code of Lockbox’s own to get wrong.</td><td>On Windows, creating a vault needs Pro and administrator approval. A vault opens only on the system that made it.</td></tr>
-<tr><th scope="row">Locked means checked</th><td>Lockbox never says Locked while the files are readable.</td><td>If a file in the vault is still open, you close it before you can lock.</td></tr>
+<tr><th scope="row">No accounts or cloud sync</th><td>Nothing to sign up for, and the vault is just a file on your disk.</td><td>Backups are on you. Copy the vault file while it's locked.</td></tr>
+<tr><th scope="row">No password recovery</th><td>Your password is the only key.</td><td>Forget it and the files are gone.</td></tr>
+<tr><th scope="row">The OS handles encryption</th><td>No crypto settings to configure, and no custom encryption code to mess up.</td><td>Creating a vault on Windows needs Pro and an admin prompt. Vaults only open on the OS that made them.</td></tr>
+<tr><th scope="row">Locked means verified</th><td>Lockbox won't report Locked while files are still readable.</td><td>If a file inside the vault is still open, you have to close it first.</td></tr>
 </tbody>
 </table>
 </figure>
 </div>
 <div class="cs-row">
 <div class="cs-copy">
-<p>An eject can fail quietly or leave the encrypted disk attached. Lockbox ejects without forcing, then checks that the disk is really gone before it says Locked. Anything it can’t confirm shows as a state of its own.</p>
+<p>Ejecting a virtual disk can fail quietly or leave the image mounted in the background. Lockbox ejects cleanly without forcing, then checks that the disk is actually gone before showing Locked. If anything looks off, it tells you which state it landed in.</p>
 </div>
 <dl class="lb-states">
-<div><dt class="lb-locked">Locked</dt><dd>The disk is gone.</dd></div>
-<div><dt>Unlocked</dt><dd>A file in the vault is still open, so the eject failed. An error says so.</dd></div>
-<div><dt>Not locked</dt><dd>The drive is gone but the disk is still attached. Finish Locking detaches it.</dd></div>
-<div><dt>Unverified</dt><dd>The check failed or timed out.</dd></div>
+<div><dt class="lb-locked">Locked</dt><dd>The disk is fully detached.</dd></div>
+<div><dt>Unlocked</dt><dd>Something still has a file open inside the vault, so the eject failed.</dd></div>
+<div><dt>Not locked</dt><dd>The drive disappeared, but the disk image is still attached. Click Finish Locking to detach it.</dd></div>
+<div><dt>Unverified</dt><dd>The verification check failed or timed out.</dd></div>
 </dl>
 </div>
 </div>
@@ -148,9 +148,9 @@
 <ol>
 <li>Open the ZIP and drag <b>Lockbox.app</b> into Applications.</li>
 <li>Choose <b>Create Lockbox</b>, pick a folder for the vault, and set a password of 12 characters or more.</li>
-<li>Allow Finder Automation if asked. It lets closing the vault’s Finder window lock it.</li>
+<li>Allow Finder Automation if asked. It lets closing the vault's Finder window lock it.</li>
 </ol>
-<p>Requires an Apple silicon Mac on macOS 13 or later. If macOS blocks it, see <a href="https://support.apple.com/en-us/102445">Apple’s guide to opening apps from unidentified developers</a>.</p>
+<p>Requires an Apple silicon Mac on macOS 13 or later. If macOS blocks it, see <a href="https://support.apple.com/en-us/102445">Apple's guide to opening apps from unidentified developers</a>.</p>
 </details>
 <details>
 <summary>Install on Windows</summary>
@@ -159,7 +159,7 @@
 <li>Approve the administrator prompt. Windows needs it to open disk images.</li>
 <li>Choose <b>Create Lockbox</b>, pick a folder for the vault, and set a password of 12 characters or more.</li>
 </ol>
-<p>Creating a vault needs Windows 10 or 11 Pro, Enterprise or Education, because Windows Home can’t turn on BitLocker.</p>
+<p>Creating a vault needs Windows 10 or 11 Pro, Enterprise or Education, because Windows Home can't turn on BitLocker.</p>
 </details>
 </div>
 </div>
@@ -169,20 +169,20 @@
 <li><time datetime="2026-09-28">28 Sep 2026</time><b>Mac 0.2.7</b><span></span></li>
 <li><time datetime="2026-09-28">28 Sep 2026</time><b>Mac 0.2.8</b><span>Checks the encryption of a vault that is already open.</span></li>
 <li><time datetime="2026-10-11">11 Oct 2026</time><b>Windows 0.1.0</b><span>The first Windows release.</span></li>
-<li class="lb-pulled"><time datetime="2026-10-11">11 Oct 2026</time><b>Windows 0.1.1</b><span>The review’s fixes. Couldn’t create or unlock vaults, and was replaced the same day.</span></li>
+<li class="lb-pulled"><time datetime="2026-10-11">11 Oct 2026</time><b>Windows 0.1.1</b><span>Fixes from the code review. Couldn't create or unlock vaults, so it was replaced the same day.</span></li>
 <li><time datetime="2026-10-11">11 Oct 2026</time><b>Windows 0.1.2</b><span>Fixes 0.1.1 and holds the vault file open while it is in use.</span></li>
-<li><time datetime="2026-11-10">10 Nov 2026</time><b>Mac 0.2.9</b><span>The review’s fixes for the Mac, and the same look as the Windows app.</span></li>
+<li><time datetime="2026-11-10">10 Nov 2026</time><b>Mac 0.2.9</b><span>Fixes from the code review for Mac, plus the same UI as the Windows app.</span></li>
 </ol>
 <span class="cs-cap">Releases</span>
 </figure>
 <aside class="lb-warn" aria-labelledby="warn-title">
-<h3 id="warn-title">Worth noting</h3>
+<h3 id="warn-title">Good to know</h3>
 <ul>
-<li>Neither app is signed yet, so macOS and Windows warn before the first launch.</li>
-<li>There’s no password reset. Lose the password and the files are gone.</li>
-<li>Back up the vault file only while Lockbox says <b>Locked</b>.</li>
-<li>While unlocked, other apps running as you can read the files.</li>
-<li>Moving files in doesn’t erase copies in old backups or free disk space.</li>
+<li>Neither app is code-signed yet, so macOS and Windows will warn you on first launch.</li>
+<li>There's no password reset. If you lose the password, nobody can recover the files.</li>
+<li>Only back up the vault file while Lockbox says <b>Locked</b>.</li>
+<li>While the vault is unlocked, other apps running under your account can read its files.</li>
+<li>Moving files into Lockbox doesn't wipe old copies from previous backups or free disk space.</li>
 </ul>
 </aside>
 </div>
