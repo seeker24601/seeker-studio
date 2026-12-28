@@ -1,0 +1,978 @@
+{
+  "source": "Cut-out 2D character puppet rig",
+  "canvas": [
+    1254,
+    1881
+  ],
+  "feet": [
+    615,
+    1815
+  ],
+  "profile": {
+    "sole": 103.4,
+    "heel": -52.5,
+    "ball": 77.3,
+    "footRest": -25.4,
+    "armRest": 18.7
+  },
+  "walk": {
+    "step": 593.4,
+    "steps": [
+      [
+        {
+          "frame": 0,
+          "at": 0.0,
+          "until": 135.6
+        },
+        {
+          "frame": 1,
+          "at": 271.2,
+          "until": 432.3
+        }
+      ],
+      [
+        {
+          "frame": 2,
+          "at": 0.0,
+          "until": 137.7
+        },
+        {
+          "frame": 3,
+          "at": 275.4,
+          "until": 434.4
+        }
+      ],
+      [
+        {
+          "frame": 4,
+          "at": 0.0,
+          "until": 135.2
+        },
+        {
+          "frame": 5,
+          "at": 270.5,
+          "until": 432.0
+        }
+      ]
+    ]
+  },
+  "bones": [
+    {
+      "id": "hips",
+      "pivot": [
+        620,
+        790
+      ],
+      "parent": null
+    },
+    {
+      "id": "belly",
+      "pivot": [
+        628,
+        890
+      ],
+      "parent": "hips"
+    },
+    {
+      "id": "torso",
+      "pivot": [
+        622,
+        720
+      ],
+      "parent": "belly"
+    },
+    {
+      "id": "head",
+      "pivot": [
+        618,
+        445
+      ],
+      "parent": "torso"
+    },
+    {
+      "id": "upperarm_near",
+      "pivot": [
+        490,
+        560
+      ],
+      "parent": "torso"
+    },
+    {
+      "id": "forearm_near",
+      "pivot": [
+        478,
+        800
+      ],
+      "parent": "upperarm_near"
+    },
+    {
+      "id": "hand_near",
+      "pivot": [
+        458,
+        1060
+      ],
+      "parent": "forearm_near"
+    },
+    {
+      "id": "upperarm_far",
+      "pivot": [
+        730,
+        570
+      ],
+      "parent": "torso"
+    },
+    {
+      "id": "forearm_far",
+      "pivot": [
+        742,
+        800
+      ],
+      "parent": "upperarm_far"
+    },
+    {
+      "id": "hand_far",
+      "pivot": [
+        790,
+        1040
+      ],
+      "parent": "forearm_far"
+    },
+    {
+      "id": "thigh_near",
+      "pivot": [
+        548,
+        975
+      ],
+      "parent": "hips"
+    },
+    {
+      "id": "shin_near",
+      "pivot": [
+        520,
+        1365
+      ],
+      "parent": "thigh_near"
+    },
+    {
+      "id": "foot_near",
+      "pivot": [
+        515,
+        1705
+      ],
+      "parent": "shin_near"
+    },
+    {
+      "id": "thigh_far",
+      "pivot": [
+        690,
+        975
+      ],
+      "parent": "hips"
+    },
+    {
+      "id": "shin_far",
+      "pivot": [
+        665,
+        1365
+      ],
+      "parent": "thigh_far"
+    },
+    {
+      "id": "foot_far",
+      "pivot": [
+        655,
+        1705
+      ],
+      "parent": "shin_far"
+    },
+    {
+      "id": "skirt",
+      "pivot": [
+        638,
+        880
+      ],
+      "parent": "hips"
+    },
+    {
+      "id": "tote",
+      "pivot": [
+        480,
+        520
+      ],
+      "parent": "torso"
+    },
+    {
+      "id": "p_hips",
+      "pivot": [
+        615.0,
+        1075.4
+      ]
+    },
+    {
+      "id": "p_torso",
+      "pivot": [
+        607.7,
+        971.0
+      ],
+      "parent": "p_hips"
+    },
+    {
+      "id": "p_head",
+      "pivot": [
+        621.3,
+        469.5
+      ],
+      "parent": "p_torso"
+    },
+    {
+      "id": "p_arm_near",
+      "pivot": [
+        562.8,
+        605.3
+      ],
+      "parent": "p_torso"
+    },
+    {
+      "id": "p_arm_far",
+      "pivot": [
+        576.8,
+        605.3
+      ],
+      "parent": "p_torso"
+    },
+    {
+      "id": "p_thigh_near",
+      "pivot": [
+        615.0,
+        1075.4
+      ],
+      "parent": "p_hips"
+    },
+    {
+      "id": "p_shin_near",
+      "pivot": [
+        743.5,
+        1378.4
+      ],
+      "parent": "p_thigh_near"
+    },
+    {
+      "id": "p_foot_near",
+      "pivot": [
+        837.5,
+        1697.0
+      ],
+      "parent": "p_shin_near"
+    },
+    {
+      "id": "p_thigh_far",
+      "pivot": [
+        615.0,
+        1075.4
+      ],
+      "parent": "p_hips"
+    },
+    {
+      "id": "p_shin_far",
+      "pivot": [
+        743.5,
+        1378.4
+      ],
+      "parent": "p_thigh_far"
+    },
+    {
+      "id": "p_foot_far",
+      "pivot": [
+        837.5,
+        1697.0
+      ],
+      "parent": "p_shin_far"
+    }
+  ],
+  "layers": [
+    {
+      "id": "body_shin_far",
+      "file": "body_shin_far.webp",
+      "at": [
+        611,
+        1317
+      ],
+      "bone": "shin_far",
+      "z": 2,
+      "group": "legs"
+    },
+    {
+      "id": "cloth_shoe_far",
+      "file": "cloth_shoe_far.webp",
+      "at": [
+        605,
+        1711
+      ],
+      "bone": "foot_far",
+      "group": "clothes legs",
+      "z": 3
+    },
+    {
+      "id": "cloth_thigh_far",
+      "file": "cloth_thigh_far.webp",
+      "at": [
+        621,
+        915
+      ],
+      "bone": "thigh_far",
+      "group": "clothes legs",
+      "z": 5
+    },
+    {
+      "id": "body_shin_near",
+      "file": "body_shin_near.webp",
+      "at": [
+        463,
+        1315
+      ],
+      "bone": "shin_near",
+      "z": 7,
+      "group": "legs"
+    },
+    {
+      "id": "cloth_shoe_near",
+      "file": "cloth_shoe_near.webp",
+      "at": [
+        472,
+        1711
+      ],
+      "bone": "foot_near",
+      "group": "clothes legs",
+      "z": 8
+    },
+    {
+      "id": "cloth_thigh_near",
+      "file": "cloth_thigh_near.webp",
+      "at": [
+        461,
+        915
+      ],
+      "bone": "thigh_near",
+      "group": "clothes legs",
+      "z": 10
+    },
+    {
+      "id": "cloth_hand_far",
+      "file": "cloth_hand_far.webp",
+      "at": [
+        772,
+        1026
+      ],
+      "bone": "hand_far",
+      "group": "clothes arm_far",
+      "z": 12
+    },
+    {
+      "id": "cloth_sleeve_lower_far",
+      "file": "cloth_sleeve_lower_far.webp",
+      "at": [
+        711,
+        762
+      ],
+      "bone": "forearm_far",
+      "group": "clothes arm_far",
+      "z": 14
+    },
+    {
+      "id": "cloth_sleeve_upper_far",
+      "file": "cloth_sleeve_upper_far.webp",
+      "at": [
+        694,
+        514
+      ],
+      "bone": "upperarm_far",
+      "group": "clothes arm_far",
+      "z": 16
+    },
+    {
+      "id": "cloth_neck",
+      "file": "cloth_neck.webp",
+      "at": [
+        570,
+        421
+      ],
+      "bone": "torso",
+      "group": "clothes",
+      "z": 21
+    },
+    {
+      "id": "body_head",
+      "file": "body_head.webp",
+      "at": [
+        489,
+        73
+      ],
+      "bone": "head",
+      "z": 22
+    },
+    {
+      "id": "cloth_shirt_belly",
+      "file": "cloth_shirt_belly.webp",
+      "at": [
+        515,
+        676
+      ],
+      "bone": "belly",
+      "group": "clothes",
+      "z": 23
+    },
+    {
+      "id": "cloth_shirt_chest",
+      "file": "cloth_shirt_chest.webp",
+      "at": [
+        469,
+        433
+      ],
+      "bone": "torso",
+      "group": "clothes",
+      "z": 24
+    },
+    {
+      "id": "cloth_skirt",
+      "file": "cloth_skirt.webp",
+      "at": [
+        424,
+        806
+      ],
+      "bone": "hips",
+      "group": "clothes legs",
+      "z": 25,
+      "sway": {
+        "spring": "skirt",
+        "top": 40,
+        "bottom": 363,
+        "gain": 1.0
+      }
+    },
+    {
+      "id": "cloth_armhole",
+      "file": "cloth_armhole.webp",
+      "at": [
+        467,
+        510
+      ],
+      "bone": "torso",
+      "group": "clothes",
+      "z": 26
+    },
+    {
+      "id": "cloth_vest_belly",
+      "file": "cloth_vest_belly.webp",
+      "at": [
+        502,
+        676
+      ],
+      "bone": "belly",
+      "group": "clothes",
+      "z": 27
+    },
+    {
+      "id": "cloth_vest_chest",
+      "file": "cloth_vest_chest.webp",
+      "at": [
+        467,
+        471
+      ],
+      "bone": "torso",
+      "group": "clothes",
+      "z": 28
+    },
+    {
+      "id": "cloth_hair",
+      "file": "cloth_hair_still.webp",
+      "at": [
+        444,
+        63
+      ],
+      "bone": "head",
+      "group": "clothes",
+      "z": 29
+    },
+    {
+      "id": "face_blush_on",
+      "file": "face_blush_on.webp",
+      "at": [
+        600,
+        293
+      ],
+      "bone": "head",
+      "group": "clothes",
+      "face": "blush:on",
+      "z": 30
+    },
+    {
+      "id": "face_mouth_neutral",
+      "file": "face_mouth_neutral.webp",
+      "at": [
+        661,
+        337
+      ],
+      "bone": "head",
+      "group": "clothes",
+      "face": "mouth:neutral",
+      "z": 31
+    },
+    {
+      "id": "face_mouth_grin",
+      "file": "face_mouth_grin.webp",
+      "at": [
+        656,
+        329
+      ],
+      "bone": "head",
+      "group": "clothes",
+      "face": "mouth:grin",
+      "z": 32
+    },
+    {
+      "id": "face_mouth_open",
+      "file": "face_mouth_open.webp",
+      "at": [
+        661,
+        336
+      ],
+      "bone": "head",
+      "group": "clothes",
+      "face": "mouth:open",
+      "z": 33
+    },
+    {
+      "id": "face_mouth_frown",
+      "file": "face_mouth_frown.webp",
+      "at": [
+        661,
+        337
+      ],
+      "bone": "head",
+      "group": "clothes",
+      "face": "mouth:frown",
+      "z": 34
+    },
+    {
+      "id": "face_mouth_talk",
+      "file": "face_mouth_talk.webp",
+      "at": [
+        661,
+        334
+      ],
+      "bone": "head",
+      "group": "clothes",
+      "face": "mouth:talk",
+      "z": 35
+    },
+    {
+      "id": "face_mouth_say",
+      "file": "face_mouth_say.webp",
+      "at": [
+        657,
+        331
+      ],
+      "bone": "head",
+      "group": "clothes",
+      "face": "mouth:say",
+      "z": 36
+    },
+    {
+      "id": "face_brows_raised",
+      "file": "face_brows_raised.webp",
+      "at": [
+        636,
+        203
+      ],
+      "bone": "head",
+      "group": "clothes",
+      "face": "brows:raised",
+      "z": 37
+    },
+    {
+      "id": "face_brows_sad",
+      "file": "face_brows_sad.webp",
+      "at": [
+        617,
+        217
+      ],
+      "bone": "head",
+      "group": "clothes",
+      "face": "brows:sad",
+      "z": 38
+    },
+    {
+      "id": "face_brows_angry",
+      "file": "face_brows_angry.webp",
+      "at": [
+        631,
+        206
+      ],
+      "bone": "head",
+      "group": "clothes",
+      "face": "brows:angry",
+      "z": 39
+    },
+    {
+      "id": "face_eyes_happy",
+      "file": "face_eyes_happy.webp",
+      "at": [
+        600,
+        248
+      ],
+      "bone": "head",
+      "group": "clothes",
+      "face": "eyes:happy",
+      "z": 40
+    },
+    {
+      "id": "face_eyes_squint",
+      "file": "face_eyes_squint.webp",
+      "at": [
+        600,
+        248
+      ],
+      "bone": "head",
+      "group": "clothes",
+      "face": "eyes:squint",
+      "z": 41
+    },
+    {
+      "id": "face_eyes_wide",
+      "file": "face_eyes_wide.webp",
+      "at": [
+        610,
+        248
+      ],
+      "bone": "head",
+      "group": "clothes",
+      "face": "eyes:wide",
+      "z": 42
+    },
+    {
+      "id": "hair_cloth_hair",
+      "file": "hair_cloth_hair.webp",
+      "at": [
+        444,
+        63
+      ],
+      "bone": "head",
+      "group": "clothes",
+      "sway": {
+        "spring": "hair",
+        "top": 215,
+        "bottom": 378,
+        "gain": 0.8
+      },
+      "z": 43
+    },
+    {
+      "id": "blink_front",
+      "file": "blink_front.webp",
+      "at": [
+        597.0,
+        243.0
+      ],
+      "bone": "head",
+      "blink": true,
+      "group": "clothes",
+      "z": 44
+    },
+    {
+      "id": "cloth_bag",
+      "file": "cloth_bag.webp",
+      "at": [
+        322,
+        850
+      ],
+      "bone": "tote",
+      "group": "clothes bag",
+      "z": 45
+    },
+    {
+      "id": "cloth_sleeve_upper_near",
+      "file": "cloth_sleeve_upper_near.webp",
+      "at": [
+        431,
+        516
+      ],
+      "bone": "upperarm_near",
+      "group": "clothes arm_near",
+      "z": 47
+    },
+    {
+      "id": "cloth_hand_near",
+      "file": "cloth_hand_near.webp",
+      "at": [
+        419,
+        1046
+      ],
+      "bone": "hand_near",
+      "group": "clothes arm_near",
+      "z": 50
+    },
+    {
+      "id": "cloth_sleeve_lower_near",
+      "file": "cloth_sleeve_lower_near.webp",
+      "at": [
+        408,
+        754
+      ],
+      "bone": "forearm_near",
+      "group": "clothes arm_near",
+      "z": 51
+    },
+    {
+      "id": "cloth_straps",
+      "file": "cloth_straps.webp",
+      "at": [
+        375,
+        467
+      ],
+      "bone": "tote",
+      "group": "clothes bag",
+      "z": 53
+    },
+    {
+      "id": "walk_0",
+      "file": "walk_0.webp",
+      "at": [
+        268.5,
+        89.3
+      ],
+      "scale": 2.0231,
+      "bone": "hips",
+      "group": "walk0",
+      "z": 57
+    },
+    {
+      "id": "walk_1",
+      "file": "walk_1.webp",
+      "at": [
+        387.7,
+        65.0
+      ],
+      "scale": 2.0231,
+      "bone": "hips",
+      "group": "walk1",
+      "z": 58
+    },
+    {
+      "id": "walk_2",
+      "file": "walk_2.webp",
+      "at": [
+        247.7,
+        95.4
+      ],
+      "scale": 2.0231,
+      "bone": "hips",
+      "group": "walk2",
+      "z": 59
+    },
+    {
+      "id": "walk_3",
+      "file": "walk_3.webp",
+      "at": [
+        387.0,
+        63.0
+      ],
+      "scale": 2.0231,
+      "bone": "hips",
+      "group": "walk3",
+      "z": 60
+    },
+    {
+      "id": "walk_4",
+      "file": "walk_4.webp",
+      "at": [
+        263.1,
+        87.3
+      ],
+      "scale": 2.0231,
+      "bone": "hips",
+      "group": "walk4",
+      "z": 61
+    },
+    {
+      "id": "walk_5",
+      "file": "walk_5.webp",
+      "at": [
+        387.1,
+        65.0
+      ],
+      "scale": 2.0231,
+      "bone": "hips",
+      "group": "walk5",
+      "z": 62
+    },
+    {
+      "id": "prof_arm_far",
+      "file": "prof_arm.webp",
+      "at": [
+        348.2,
+        558.8
+      ],
+      "scale": 2.0231,
+      "bone": "p_arm_far",
+      "group": "profile",
+      "z": 63
+    },
+    {
+      "id": "prof_shin_far",
+      "file": "prof_shin.webp",
+      "at": [
+        697.5,
+        1332.4
+      ],
+      "scale": 1.0446,
+      "bone": "p_shin_far",
+      "group": "profile",
+      "z": 64
+    },
+    {
+      "id": "prof_foot_far",
+      "file": "prof_foot.webp",
+      "at": [
+        802.0,
+        1661.4
+      ],
+      "scale": 1.0446,
+      "bone": "p_foot_far",
+      "group": "profile",
+      "z": 65
+    },
+    {
+      "id": "prof_thigh_far",
+      "file": "prof_thigh.webp",
+      "at": [
+        515.8,
+        982.4
+      ],
+      "scale": 1.0446,
+      "bone": "p_thigh_far",
+      "group": "profile",
+      "z": 66
+    },
+    {
+      "id": "prof_shin_near",
+      "file": "prof_shin.webp",
+      "at": [
+        697.5,
+        1332.4
+      ],
+      "scale": 1.0446,
+      "bone": "p_shin_near",
+      "group": "profile",
+      "z": 67
+    },
+    {
+      "id": "prof_foot_near",
+      "file": "prof_foot.webp",
+      "at": [
+        802.0,
+        1661.4
+      ],
+      "scale": 1.0446,
+      "bone": "p_foot_near",
+      "group": "profile",
+      "z": 68
+    },
+    {
+      "id": "prof_thigh_near",
+      "file": "prof_thigh.webp",
+      "at": [
+        515.8,
+        982.4
+      ],
+      "scale": 1.0446,
+      "bone": "p_thigh_near",
+      "group": "profile",
+      "z": 69
+    },
+    {
+      "id": "prof_skirt",
+      "file": "prof_skirt.webp",
+      "at": [
+        411.3,
+        935.4
+      ],
+      "scale": 1.0446,
+      "bone": "p_hips",
+      "group": "profile",
+      "z": 70,
+      "sway": {
+        "spring": "skirt",
+        "top": 40,
+        "bottom": 254,
+        "gain": 1.0
+      }
+    },
+    {
+      "id": "prof_torso",
+      "file": "prof_torso.webp",
+      "at": [
+        498.0,
+        443.4
+      ],
+      "scale": 1.0446,
+      "bone": "p_torso",
+      "group": "profile",
+      "z": 71
+    },
+    {
+      "id": "prof_head",
+      "file": "prof_head_still.webp",
+      "at": [
+        444.7,
+        89.3
+      ],
+      "scale": 1.0446,
+      "bone": "p_head",
+      "group": "profile",
+      "z": 72
+    },
+    {
+      "id": "hair_prof_head",
+      "file": "hair_prof_head.webp",
+      "at": [
+        444.7,
+        89.3
+      ],
+      "bone": "p_head",
+      "group": "profile",
+      "sway": {
+        "spring": "hair",
+        "top": 190,
+        "bottom": 352,
+        "gain": 0.8
+      },
+      "scale": 1.0446,
+      "z": 73
+    },
+    {
+      "id": "blink_profile",
+      "file": "blink_profile.webp",
+      "at": [
+        659.9,
+        276.3
+      ],
+      "bone": "p_head",
+      "blink": true,
+      "scale": 1.0446,
+      "group": "profile",
+      "z": 74
+    },
+    {
+      "id": "prof_arm_near",
+      "file": "prof_arm.webp",
+      "at": [
+        334.2,
+        558.8
+      ],
+      "scale": 2.0231,
+      "bone": "p_arm_near",
+      "group": "profile",
+      "z": 75
+    }
+  ]
+}

@@ -18,7 +18,8 @@ Content negotiation: Send `Accept: text/markdown` to any studio or product page 
 - [Games](https://seeker-studio.games/games): Tabletop and fantasy RPGs with AI game masters.
 - [Companions](https://seeker-studio.games/companions): Desktop AI companions and SillyTavern extensions.
 - [Plugins](https://seeker-studio.games/plugins): DeepSeek Harness agent plugins (Vault, Board, Skillpress, Skillcard, Themes, Catalog, YouTube backdrop).
-- [Art](https://seeker-studio.games/art): 2D art, pixel art and stickers, with the process behind each. All AI-generated or AI-assisted, and human-guided.
+- [Art](https://seeker-studio.games/art): 2D art, pixel art, stickers and animation, with the process behind each. All AI-generated or AI-assisted, and human-guided.
+- [Cutout animation](https://seeker-studio.games/animation): A paper-doll sprite cut into jointed pieces and animated in code, with live walk and expression demos.
 - [About Seeker Studio](https://seeker-studio.games/studio): Studio overview and community links.
 - [Support](https://seeker-studio.games/support): Ko-fi and crypto tips.
 

@@ -1,0 +1,70 @@
+/* Animation page: the live puppet stages, their controls and a few figures.
+   Loaded after style.css and case-study.css. The Art page loads it too, for its walking puppet. */
+.anim-title{font:clamp(40px,6.2vw,96px)/1 var(--display);text-transform:uppercase;letter-spacing:-.035em}
+.anim-note{max-width:46ch;color:var(--ink-2)}
+
+/* A puppet figure: the stage, then the controls, then a caption. */
+.anim{display:flex;flex-direction:column;min-width:0}
+/* No frame: the puppet is drawn straight on the page. */
+.anim-stage{position:relative;aspect-ratio:5/4}
+.anim-stage--face{aspect-ratio:1}
+.anim-canvas{position:absolute;z-index:2;display:block;object-fit:contain;-webkit-user-select:none;user-select:none}
+.anim-stage--movement .anim-canvas{inset:0;width:100%;height:100%;object-position:center bottom}
+.anim-stage--face .anim-canvas{inset:0;width:100%;height:100%;object-position:center}
+/* The close-up ends at the chest, so it fades out and does not stop at a hard line. */
+.anim-stage--face .anim-canvas,.anim-stage--face .stage-fallback{-webkit-mask-image:linear-gradient(#000 76%,transparent 98%);mask-image:linear-gradient(#000 76%,transparent 98%)}
+
+/* A soft shadow under the feet. */
+.stage-shadow{position:absolute;z-index:1;bottom:calc(8.8% - 11px);left:50%;width:min(170px,34%);height:22px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 70%);pointer-events:none}
+
+/* The still picture shown until the puppet has loaded, and for good without JavaScript. */
+.stage-fallback{position:absolute;z-index:1;inset:0 0 8.5%}
+.anim-stage--face .stage-fallback{inset:0}
+.stage-fallback img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.anim-stage--face .stage-fallback img{object-position:center}
+.is-live .stage-fallback{display:none}
+
+/* Controls appear once the script is running, so a page without JavaScript shows no dead buttons. */
+.anim-controls{display:none;flex-wrap:wrap;align-items:flex-end;gap:16px 28px;padding-top:16px}
+.is-ready>.anim-controls{display:flex}
+.ctrl-group{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ctrl-label{font:500 11px/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.btn-row{display:flex;flex-wrap:wrap;gap:6px}
+.anim .btn{appearance:none;min-height:40px;padding:8px 12px;border:1px solid rgba(238,234,224,.42);border-radius:0;background:transparent;color:var(--ink);font:500 12px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.anim .btn:hover{border-color:var(--ink)}
+.anim .btn:focus-visible,.mixer-details summary:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.anim .btn[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+/* Sits beside the Blink button; once open it takes a row of its own. */
+.mixer-details[open]{flex-basis:100%}
+.mixer-details summary{display:flex;align-items:center;gap:8px;min-height:40px;font:500 11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);cursor:pointer;list-style:none}
+.mixer-details summary::-webkit-details-marker{display:none}
+.mixer-details summary::before{content:"+";color:var(--signal-ink)}
+.mixer-details[open] summary::before{content:"−"}
+.mixer-grid{display:grid;gap:10px;margin-top:8px}
+.mixer-row{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;gap:8px}
+.mixer-part{font:500 11px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+
+/* The walk and the face side by side, each with its controls underneath. */
+.anim-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px var(--gap);align-items:start}
+.anim-pair .anim-stage{aspect-ratio:1}
+.anim-pair+.cs-cap{margin-top:clamp(20px,2.4vw,32px)}
+
+/* The pieces: copy and the expression sheet on the left, the joint picture on the right. */
+.anim-side{display:flex;flex-direction:column;gap:clamp(28px,3vw,44px);min-width:0}
+/* The joint picture is tall, so it is capped and centred on its own paper colour. */
+.anim-joints .cs-pic{background:#ece9e1}
+.anim-joints img{display:block;width:auto;max-width:100%;height:auto;max-height:min(760px,90vh);margin-inline:auto}
+.anim-joints .cs-cap{background:var(--paper)}
+
+/* The Art page's Animation section: the walking puppet on its own. */
+.art-index-pic--animation{background:var(--paper-2)}
+.art-index-pic--animation img{object-position:50% 12%}
+
+@media (max-width:900px){
+}
+@media (max-width:700px){.anim-pair{grid-template-columns:1fr}}
+@media (max-width:600px){
+  .anim-stage{aspect-ratio:1}
+  .anim .btn,.mixer-details summary{min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){.anim .btn{transition:none}}

@@ -155,6 +155,7 @@ Seeker Studio is an independent studio building tools and entertainment for peop
 - **A-01 2D art:** Backgrounds and character sprites for a visual novel project. The sprites start from silhouette guides given to Midjourney and are finished as paper cutouts.
 - **A-02 Pixel art:** Scenes and cars for a road trip game, rebuilt on an even pixel grid with a small number of colours.
 - **A-03 Stickers:** Nine icon buttons for a visual novel project, drawn like diary stickers.
+- **A-04 Animation:** A paper-doll sprite for a game concept, cut into jointed pieces and animated in code on a canvas. Its own page at https://seeker-studio.games/animation has live demos: a jointed walk and a six-drawing flip-book walk, springs for the skirt and hair, expressions mixed from small face patches, blinking, and an idle talking loop. 29 bones, 57 layers, 53 images under 500 KB.
 
 ---
 

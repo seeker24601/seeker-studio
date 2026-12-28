@@ -62,13 +62,13 @@ html:has(.art-view[open]){overflow:hidden}
 .art-crisp{image-rendering:pixelated}
 .art-index a:hover .is-pixel img{transform:none}
 /* Picture index at the top of the page: one tile per section. */
-.art-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}
+.art-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px}
 .art-index a{display:block}
 .art-index-pic{display:block;aspect-ratio:3/2;overflow:hidden}
 .art-index-pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
 .art-index a:hover .art-index-pic img{transform:scale(1.03)}
-.art-index-pic--stickers{display:grid;grid-template-columns:repeat(2,auto);place-content:center;gap:6%;background:#18121b}
-.art-index-pic--stickers img{width:clamp(48px,6.4vw,104px);height:auto}
+.art-index-pic--stickers{display:grid;grid-template-columns:repeat(2,minmax(0,24%));place-content:center;gap:6%;background:#18121b}
+.art-index-pic--stickers img{width:100%;height:auto}
 .art-index-name{display:block;margin-top:10px;font:clamp(16px,1.5vw,21px)/1.1 var(--display);text-transform:uppercase;letter-spacing:-.01em}
 .art-index a:hover .art-index-name{color:var(--signal)}
 .art-index a:focus-visible{outline:2px solid var(--signal);outline-offset:4px}
@@ -103,6 +103,9 @@ html:has(.art-view[open]){overflow:hidden}
   .art-grid--4{--art-cols:2}
 }
 @media (max-width:600px){
+  .art-index{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .art-index a:first-child{grid-column:auto}
+  .art-index a:first-child .art-index-pic{aspect-ratio:3/2}
   .art-grid{--art-cols:2}
   /* Larger stickers on phones; the set wraps over three rows. */
   .art-icons{--unit:calc((100% - 4*var(--gap))/2.3)}
