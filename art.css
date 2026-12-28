@@ -100,10 +100,11 @@ html:has(.art-view[open]){overflow:hidden}
 .art-project-tabs{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;gap:4px clamp(20px,3vw,40px);padding:14px 0 0;background:var(--paper);border-bottom:1px solid var(--rule)}
 .art-project-tabs label{margin-bottom:-1px;padding-bottom:12px;border-bottom:3px solid transparent;color:var(--ink-2);font:clamp(18px,2vw,28px)/1.1 var(--display);text-transform:uppercase;letter-spacing:-.01em;cursor:pointer;scroll-margin-top:24px}
 .art-project-tabs label:hover{color:var(--ink)}
-#pick-visual-novel:checked~.art-project-tabs label[for="pick-visual-novel"],#pick-sword-sorcery:checked~.art-project-tabs label[for="pick-sword-sorcery"]{color:var(--ink);border-bottom-color:var(--signal)}
-#pick-visual-novel:focus-visible~.art-project-tabs label[for="pick-visual-novel"],#pick-sword-sorcery:focus-visible~.art-project-tabs label[for="pick-sword-sorcery"]{outline:2px solid var(--signal);outline-offset:4px}
+/* A section can hold a set of these tabs. The first radio button shows the first project, the second the second. */
+.art-project-pick:nth-of-type(1):checked~.art-project-tabs label:nth-of-type(1),.art-project-pick:nth-of-type(2):checked~.art-project-tabs label:nth-of-type(2){color:var(--ink);border-bottom-color:var(--signal)}
+.art-project-pick:nth-of-type(1):focus-visible~.art-project-tabs label:nth-of-type(1),.art-project-pick:nth-of-type(2):focus-visible~.art-project-tabs label:nth-of-type(2){outline:2px solid var(--signal);outline-offset:4px}
 .art-project{display:none;flex-direction:column;gap:clamp(40px,5vw,72px)}
-#pick-visual-novel:checked~#project-visual-novel,#pick-sword-sorcery:checked~#project-sword-sorcery{display:flex}
+.art-project-pick:nth-of-type(1):checked~.art-project-tabs+.art-project,.art-project-pick:nth-of-type(2):checked~.art-project-tabs+.art-project+.art-project{display:flex}
 .art-project>.part-intro{margin-bottom:0}
 .art-project>.part-intro a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .art-project>.part-intro a:hover{color:var(--signal)}
@@ -135,6 +136,9 @@ html:has(.art-view[open]){overflow:hidden}
 .art-icons{--gap:clamp(12px,1.6vw,24px);--unit:calc((100% - 8*var(--gap))/6.28);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--gap);padding:clamp(24px,4vw,56px)}
 .art-icons .art-open{flex:none;width:calc(var(--unit)*var(--s,1))}
 .art-icons img{display:block;width:100%;height:auto}
+/* Spell icons are made for a dark screen, so they sit on black, in one even row. */
+.art-icons--spells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.4vw,20px);padding:clamp(16px,3vw,40px);background:#000}
+.art-icons--spells .art-open{width:auto}
 .art-tile{padding:clamp(16px,2.4vw,32px)}
 .cs-page .art-tile img{width:auto;height:clamp(120px,12vw,180px);max-width:100%;margin:0 auto;object-fit:contain}
 @media (max-width:900px){
@@ -148,6 +152,7 @@ html:has(.art-view[open]){overflow:hidden}
   .art-grid{--art-cols:2}
   /* Larger icons on phones; the set wraps over three rows. */
   .art-icons{--unit:calc((100% - 4*var(--gap))/2.3)}
+  .art-icons--spells{grid-template-columns:repeat(3,minmax(0,1fr))}
   .art-grid--2,.art-grid--full{--art-cols:1}
   /* A third picture on its own row takes the full width. */
   .art-grid>.cs-pic:nth-child(3):last-child{grid-column:1/-1}
