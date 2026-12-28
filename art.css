@@ -67,13 +67,15 @@ html:has(.art-view[open]){overflow:hidden}
 .road-stage canvas{position:absolute;image-rendering:pixelated}
 .road-stage.is-live img{visibility:hidden}
 /* Picture index at the top of the page: one tile per section. */
-.art-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px}
+.art-index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 10px}
 .art-index a{display:block}
 .art-index-pic{display:block;aspect-ratio:3/2;overflow:hidden}
 .art-index-pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
 .art-index a:hover .art-index-pic img{transform:scale(1.03)}
 .art-index-pic--icons{display:grid;grid-template-columns:repeat(2,minmax(0,24%));place-content:center;gap:6%;background:var(--paper-2)}
 .art-index-pic--icons img{width:100%;height:auto}
+.art-index-pic--logos{display:grid;place-items:center;background:#000}
+.art-index-pic--logos img{width:64%;height:auto}
 .art-index-name{display:block;margin-top:10px;font:clamp(16px,1.5vw,21px)/1.1 var(--display);text-transform:uppercase;letter-spacing:-.01em}
 .art-index a:hover .art-index-name{color:var(--signal)}
 .art-index a:focus-visible{outline:2px solid var(--signal);outline-offset:4px}
@@ -106,8 +108,8 @@ html:has(.art-view[open]){overflow:hidden}
 .art-project{display:none;flex-direction:column;gap:clamp(40px,5vw,72px)}
 .art-project-pick:nth-of-type(1):checked~.art-project-tabs+.art-project,.art-project-pick:nth-of-type(2):checked~.art-project-tabs+.art-project+.art-project{display:flex}
 .art-project>.part-intro{margin-bottom:0}
-.art-project>.part-intro a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
-.art-project>.part-intro a:hover{color:var(--signal)}
+.part-intro a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.part-intro a:hover{color:var(--signal)}
 /* Pictures of different shapes in one row, trimmed to the same shape. */
 .art-grid--crop img{aspect-ratio:3/4;object-fit:cover}
 /* Interface pieces: a tall card beside two wide strips. */
@@ -140,6 +142,9 @@ html:has(.art-view[open]){overflow:hidden}
 .art-icons--spells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.4vw,20px);padding:clamp(16px,3vw,40px);background:#000}
 .art-icons--spells .art-open{width:auto}
 .art-tile{padding:clamp(16px,2.4vw,32px)}
+/* Logos made for a dark screen sit on black. The pixel wordmark is shown at twice its size, so its pixels stay even. */
+.art-tile--dark{background:#000}
+.cs-page .art-tile.art-tile--px img{height:156px}
 .cs-page .art-tile img{width:auto;height:clamp(120px,12vw,180px);max-width:100%;margin:0 auto;object-fit:contain}
 @media (max-width:900px){
   .art-step,.art-step--wide .art-step-copy{grid-template-columns:minmax(0,1fr)}
@@ -147,8 +152,6 @@ html:has(.art-view[open]){overflow:hidden}
 }
 @media (max-width:600px){
   .art-index{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .art-index a:first-child{grid-column:auto}
-  .art-index a:first-child .art-index-pic{aspect-ratio:3/2}
   .art-grid{--art-cols:2}
   /* Larger icons on phones; the set wraps over three rows. */
   .art-icons{--unit:calc((100% - 4*var(--gap))/2.3)}

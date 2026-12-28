@@ -156,6 +156,7 @@ Seeker Studio is an independent studio building tools and entertainment for peop
 - **A-02 Pixel art:** Scenes and cars for a road trip game, rebuilt on an even pixel grid with a small shared palette. The scene plays as a layered scrolling animation with turning wheels, fading through dawn, day, sunset and night.
 - **A-03 Icons:** Shown per project, with a switch between the two. Nine icon buttons for a visual novel project, drawn like Korean diary stickers (dakku), and spell icons for Sword & Sorcery, each a motif on a painted backdrop coloured by the spell's school of magic.
 - **A-04 Animation:** A paper-doll sprite for a game concept, cut into jointed pieces and animated in code on canvas. Its own page at https://seeker-studio.games/animation has live demos: a jointed walk and a six-drawing flip-book walk, spring physics for the skirt and hair, expressions mixed from small face patches, blinking, and an idle talking loop. 29 bones, 57 layers, 53 images under 500 KB.
+- **A-05 Logos:** The three versions of the Sword & Sorcery logo: a dragon around a twenty-sided die, a blackletter wordmark, and that wordmark redrawn in pixels.
 
 ---
 
