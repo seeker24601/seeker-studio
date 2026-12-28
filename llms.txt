@@ -13,11 +13,12 @@ Content negotiation: Send `Accept: text/markdown` to any studio or product page 
 
 ## Pages
 
-- [Home](https://seeker-studio.games/): Featured games, tools, companions, and plugins.
+- [Home](https://seeker-studio.games/): Featured games, tools, companions, plugins, and art.
 - [Tools](https://seeker-studio.games/tools): Complete tools catalogue.
 - [Games](https://seeker-studio.games/games): Tabletop and fantasy RPGs with AI game masters.
 - [Companions](https://seeker-studio.games/companions): Desktop AI companions and SillyTavern extensions.
 - [Plugins](https://seeker-studio.games/plugins): DeepSeek Harness agent plugins (Vault, Board, Skillpress, Skillcard, Themes, Catalog, YouTube backdrop).
+- [Art](https://seeker-studio.games/art): 2D art, pixel art and stickers, with the process behind each. All AI-generated or AI-assisted, and human-guided.
 - [About Seeker Studio](https://seeker-studio.games/studio): Studio overview and community links.
 - [Support](https://seeker-studio.games/support): Ko-fi and crypto tips.
 
@@ -27,6 +28,7 @@ Content negotiation: Send `Accept: text/markdown` to any studio or product page 
 - [AI Connections](https://seeker-studio.games/ai-connections/): Open-source (MIT) npm library (`ai-connections`) built on the Vercel AI SDK for BYOK text, image, video, and local AI models, plus preview MCP server scaffolding (`npx ai-connections-cli skill`).
   - [Installation Guide](https://seeker-studio.games/ai-connections/install/): Agent-assisted and manual BYOK and MCP setup.
 - [Vaultkeeper](https://seeker-studio.games/vaultkeeper/): Free browser app that reads any long text and generates a linked, passage-cited Obsidian vault / wiki using your own API key, local model, or Claude/ChatGPT subscription.
+- [PixelForge](https://github.com/seeker24601/PixelForge): Open-source (MIT) tool that rebuilds generated or resized pixel art on one even pixel grid with a small palette, and exports exact PNG and SVG. Browser editor, Python command line and MCP server.
 - [MarkShot](https://seeker-studio.games/markshot/): Free browser-based screenshot annotator with numbered callouts and legends for pasting visual feedback into AI coding agents (Claude Code, Cursor, Codex).
 - [Lockbox](https://seeker-studio.games/lockbox/): Free encrypted file vault app for Apple silicon macOS (AES-256 disk images) and Windows 10/11 Pro (BitLocker).
 - [Ackshually...](https://seeker-studio.games/ackshually): Free macOS menu-bar app (Apple silicon, macOS 15+) that listens to calls and videos and fact-checks spoken claims against your local notes or the public web.

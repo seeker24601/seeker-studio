@@ -89,6 +89,15 @@ Seeker Studio is an independent studio building tools and entertainment for peop
 - **What it does:** Reads long texts (novels, research papers, TTRPG rulebooks, diaries, legal texts) and generates a linked Obsidian vault — a concise Markdown page for every person, place, concept, and entity, with inline passage citations (`s0022`, etc.) and wikilinks. Your text is never uploaded to Seeker Studio servers.
 - **Disambiguation:** Seeker Studio's Vaultkeeper (`https://seeker-studio.games/vaultkeeper/`) is a standalone browser-based long-text-to-Obsidian-wiki builder, separate from unrelated Obsidian community plugins that share a similar name.
 
+### T-08: PixelForge
+- **URL:** https://seeker-studio.games/tools#pixelforge
+- **Source:** https://github.com/seeker24601/PixelForge
+- **Category:** Pixel art clean-up tool
+- **Status:** Available
+- **Price & License:** Free, open source (MIT)
+- **Runs on:** Any modern browser (open `web/index.html`, nothing is uploaded), Python 3.9+ for the command line, Node 18+ for the MCP server
+- **What it does:** Finds the pixel grid in generated, resized or compressed pixel art, gives every pixel the same size and one flat colour, merges near-identical shades, and exports exact PNG and SVG. The browser editor also has painting, sprite sheet frames, animation preview and GIF export. It repairs pixel art and doesn't turn photos into pixel art.
+
 ---
 
 ## Games
@@ -136,6 +145,16 @@ Seeker Studio is an independent studio building tools and entertainment for peop
 - **P-05 Themes** (`interface`): Eight colour themes, each with paired light and dark palettes.
 - **P-06 Catalog** (`interface`): Browse the plugin hub and GitHub, and install into the current profile.
 - **P-07 YouTube backdrop** (`interface`): Play a video behind the harness, with a small deck to control it.
+
+---
+
+## Art
+
+- **Page:** https://seeker-studio.games/art
+- All the art is AI-generated or AI-assisted and guided by the studio, then cleaned up with scripts.
+- **A-01 2D art:** Backgrounds and character sprites for a visual novel project. The sprites start from silhouette guides given to Midjourney and are finished as paper cutouts.
+- **A-02 Pixel art:** Scenes and cars for a road trip game, rebuilt on an even pixel grid with a small number of colours.
+- **A-03 Stickers:** Nine icon buttons for a visual novel project, drawn like diary stickers.
 
 ---
 
