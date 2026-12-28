@@ -7,5 +7,5 @@
 .about-copy>p:not(.pitch){color:var(--ink-2);max-width:52ch;margin-top:24px}
 .about-links{display:flex;flex-wrap:wrap;gap:16px 28px;margin-top:32px}
 .about-mark{justify-self:center;width:min(100%,480px)}
-.about-mark img{width:100%;filter:invert(.93)}
+.about-mark img{width:100%}
 @media(max-width:900px){.about-page{grid-template-columns:1fr;min-height:0}.about-mark{width:120px;justify-self:start}.about-copy h1{margin-bottom:24px}}

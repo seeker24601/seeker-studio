@@ -1,5 +1,5 @@
 // Edge routing for Seeker Studio:
-// 1. Canonical 301 redirects (www -> apex, legacy .html -> clean URLs, directory trailing slashes).
+// 1. Canonical 301 redirects (http -> https, www -> apex, legacy .html -> clean URLs, directory trailing slashes).
 // 2. Agent content negotiation (Accept: text/markdown or application/json) and RFC 8288 Link discovery headers.
 
 const CANONICAL_HOST = 'seeker-studio.games';
@@ -79,8 +79,11 @@ export default {
     const url = new URL(request.url);
     const mappedPath = REDIRECTS.get(url.pathname) ?? url.pathname;
     const wrongHost = url.hostname === `www.${CANONICAL_HOST}`;
+    // Plain HTTP goes to HTTPS. Cloudflare's edge names the visitor's scheme in X-Forwarded-Proto;
+    // `wrangler dev` sends no such header, so local previews over http are left alone.
+    const insecure = request.headers.get('x-forwarded-proto') === 'http';
 
-    if (wrongHost || mappedPath !== url.pathname) {
+    if (wrongHost || insecure || mappedPath !== url.pathname) {
       const target = new URL(request.url);
       target.protocol = 'https:';
       target.hostname = CANONICAL_HOST;

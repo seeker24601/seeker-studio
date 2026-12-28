@@ -14,6 +14,7 @@
 .download-details strong,.download-details h3{color:var(--ink)}
 .download-details h3{font-size:17px;margin-bottom:8px}
 .download-details .page-links{margin:0}
+.download-details>.go{align-self:flex-start}
 .install-steps{list-style:decimal;padding-left:24px}
 .install-steps li{padding-left:6px;margin-bottom:14px}
 .install-steps li::marker{font-family:var(--mono);color:var(--signal)}

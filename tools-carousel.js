@@ -14,6 +14,8 @@
   // While the track glides to a chosen slide, the slides it passes are not selections.
   let destination = null;
   let release;
+  // Slides change height when the window or a font does; the track follows the one on show.
+  const heightWatch = 'ResizeObserver' in window ? new ResizeObserver(() => fitHeight()) : null;
 
   // The selector buttons come from the slides, so the two lists cannot drift apart.
   function render() {
@@ -28,6 +30,10 @@
       return button;
     });
     selectorList.replaceChildren(...selectors);
+    if (heightWatch) {
+      heightWatch.disconnect();
+      slides.forEach(slide => heightWatch.observe(slide));
+    }
     fitStrip();
     update(Math.min(current, slides.length - 1));
   }
@@ -59,6 +65,15 @@
     next.disabled = index === slides.length - 1;
     position.textContent = `${index + 1} / ${slides.length} · ${slides[index].querySelector('h3').textContent}`;
     revealSelector(selectors[index]);
+    fitHeight();
+  }
+
+  // The track is as tall as the slide on show, so a short slide leaves no empty band under it.
+  function fitHeight() {
+    const slide = slides[current];
+    if (!slide) return;
+    // A classic horizontal scrollbar takes its room from the track's height.
+    track.style.height = `${slide.offsetHeight + track.offsetHeight - track.clientHeight}px`;
   }
 
   // Scroll only the button strip, never the page, so the pressed button stays in view.

@@ -7,5 +7,7 @@
 .kofi-float:hover{color:#202020;transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.35)}
 .kofi-float:focus-visible{outline:2px solid #ff5a16;outline-offset:3px}
 body::after{content:"";display:block;height:calc(72px + env(safe-area-inset-bottom))}
+/* On a phone the label covers a line of text, so the button shrinks to the cup. The link keeps its name for screen readers. */
+@media(max-width:600px){.kofi-float{width:48px;height:48px;padding:0;justify-content:center}.kofi-float span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){.kofi-float{transition:none}.kofi-float:hover{transform:none}}
 @media print{.kofi-float{display:none}}
