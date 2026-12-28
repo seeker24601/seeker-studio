@@ -72,7 +72,9 @@ html:has(.art-view[open]){overflow:hidden}
 .art-index-pic{display:block;aspect-ratio:3/2;overflow:hidden}
 .art-index-pic img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s}
 .art-index a:hover .art-index-pic img{transform:scale(1.03)}
-.art-index-pic--icons{display:grid;grid-template-columns:repeat(2,minmax(0,24%));place-content:center;gap:6%;background:var(--paper-2)}
+.art-index-pic--icons{position:relative}
+.art-index-set{position:absolute;inset:0;display:grid;grid-template-columns:repeat(2,minmax(0,24%));place-content:center;gap:6%;background:var(--paper-2)}
+.art-index-set--spells{background:#000;opacity:0;animation:art-set 10s infinite}
 .art-index-pic--icons img{width:100%;height:auto}
 .art-index-pic--logos{display:grid;place-items:center;background:#000}
 .art-index-pic--logos img{width:64%;height:auto}
@@ -92,7 +94,8 @@ html:has(.art-view[open]){overflow:hidden}
 .art-index-pic--cycle img:nth-child(4){animation-delay:12s}
 .art-index-pic--cycle img:nth-child(5){animation-delay:16s}
 .art-index-pic--cycle img:nth-child(6){animation-delay:20s;animation-name:art-cycle-last}
-.art-index a:hover .art-index-pic--cycle img,.art-index a:focus-visible .art-index-pic--cycle img{animation-play-state:paused}
+.art-index a:hover .art-index-pic--cycle img,.art-index a:focus-visible .art-index-pic--cycle img,.art-index a:hover .art-index-set,.art-index a:focus-visible .art-index-set{animation-play-state:paused}
+@keyframes art-set{0%,44%{opacity:0}50%,94%{opacity:1}100%{opacity:0}}
 @keyframes art-cycle{0%{opacity:0}4%,20.8%{opacity:1}20.9%,100%{opacity:0}}
 @keyframes art-cycle-last{0%{opacity:0}4%,16.7%{opacity:1}20.7%,100%{opacity:0}}
 /* The 2D art section holds more than one project and shows one at a time. The tabs are labels for two hidden
@@ -160,4 +163,4 @@ html:has(.art-view[open]){overflow:hidden}
   /* A third picture on its own row takes the full width. */
   .art-grid>.cs-pic:nth-child(3):last-child{grid-column:1/-1}
 }
-@media (prefers-reduced-motion:reduce){.art-index-pic--cycle img+img{animation:none}.art-index-pic img{transition:none}.art-index a:hover .art-index-pic img{transform:none}}
+@media (prefers-reduced-motion:reduce){.art-index-pic--cycle img+img,.art-index-set--spells{animation:none}.art-index-pic img{transition:none}.art-index a:hover .art-index-pic img{transform:none}}
