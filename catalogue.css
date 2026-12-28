@@ -1,5 +1,12 @@
 /* Category catalogues share the studio's type, colours and navigation. */
-.catalogue-page{padding:clamp(36px,6vw,80px) var(--gutter) clamp(64px,8vw,112px)}
+.catalogue-page{padding:clamp(12px,1.6vw,20px) var(--gutter) clamp(64px,8vw,112px)}
+/* Tabs between the four product pages. */
+.product-tabs{margin:0 0 clamp(28px,4vw,48px);gap:0;border-bottom:1px solid var(--rule);font-size:16px}
+.product-tabs a{flex:none;padding:12px clamp(14px,1.8vw,24px);color:var(--ink-2)}
+.product-tabs a:hover,.product-tabs a[aria-current=page]{color:var(--ink)}
+.product-tabs a[aria-current=page]{background-size:100% 3px}
+.product-tabs a:focus-visible{outline-offset:-3px}
+@media (max-width:600px){.product-tabs{justify-content:space-between;font-size:15px}.product-tabs a{padding-inline:10px}}
 .catalogue-heading{max-width:850px}
 .catalogue-heading>a.label:hover{color:var(--signal)}
 .catalogue-heading h1{font:clamp(40px,8vw,112px)/1 var(--display);text-transform:uppercase;letter-spacing:-.035em;overflow-wrap:anywhere;margin:20px 0}

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-11-30",
+  "updated": "2026-12-28",
   "studio": {
     "name": "Seeker Studio",
     "url": "https://seeker-studio.games/",
@@ -138,6 +138,20 @@
       "summary": "Free browser app that reads any long text and builds a linked, passage-cited Obsidian vault wiki using your own API key, local model, or Claude/ChatGPT subscription.",
       "url": "https://seeker-studio.games/vaultkeeper/",
       "tags": ["obsidian", "wiki-builder", "knowledge-base", "byok", "citations"]
+    },
+    {
+      "id": "pixelforge",
+      "code": "T-08",
+      "name": "PixelForge",
+      "category": "tools",
+      "status": "available",
+      "price": "free",
+      "license": "MIT",
+      "platforms": ["web", "python-3.9+"],
+      "summary": "Open-source tool that rebuilds generated or resized pixel art on one even pixel grid with a small palette, and exports exact PNG and SVG. Browser editor, command line and MCP server.",
+      "url": "https://seeker-studio.games/tools#pixelforge",
+      "repo": "https://github.com/seeker24601/PixelForge",
+      "tags": ["pixel-art", "sprites", "svg", "mcp", "open-source"]
     },
     {
       "id": "deckr",

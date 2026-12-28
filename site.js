@@ -12,6 +12,20 @@ if ('IntersectionObserver' in window) {
   }, { threshold: 0.08 });
   document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
 } else document.querySelectorAll('.reveal').forEach(element => element.classList.add('visible'));
+// The Projects menu opens by itself; this closes it on Escape, on a click elsewhere and when focus moves on.
+const menu = document.querySelector('.nav-menu');
+if (menu) {
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !menu.open) return;
+    const inside = menu.contains(document.activeElement);
+    menu.open = false;
+    if (inside) menu.querySelector('summary').focus();
+  });
+  document.addEventListener('click', event => { if (!menu.contains(event.target)) menu.open = false; });
+  menu.addEventListener('focusout', event => {
+    if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+  });
+}
 // Copy buttons stay hidden without JavaScript; the address text remains selectable.
 const copyStatus = document.querySelector('.copy-status');
 document.querySelectorAll('[data-copy]').forEach(button => {
