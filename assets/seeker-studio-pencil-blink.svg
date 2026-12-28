@@ -3,8 +3,10 @@
 <defs>
 <clipPath id="lids"><path d="M135 626 Q626 75 1119 626 Q626 1150 135 626 Z"><animate attributeName="d" dur="4.8s" repeatCount="indefinite" keyTimes="0;0.89;0.92;0.934;0.98;1" values="M135 626 Q626 75 1119 626 Q626 1150 135 626 Z;M135 626 Q626 75 1119 626 Q626 1150 135 626 Z;M135 626 Q626 693 1119 626 Q626 693 135 626 Z;M135 626 Q626 693 1119 626 Q626 693 135 626 Z;M135 626 Q626 75 1119 626 Q626 1150 135 626 Z;M135 626 Q626 75 1119 626 Q626 1150 135 626 Z"/></path></clipPath>
 <filter id="pencil" x="-5%" y="-5%" width="110%" height="110%">
+<feTurbulence type="fractalNoise" baseFrequency=".006" numOctaves="1" seed="2" result="sway"><animate attributeName="seed" calcMode="discrete" dur="1.26s" repeatCount="indefinite" values="2;9;5;13;7;11;3"/></feTurbulence>
+<feDisplacementMap in="SourceGraphic" in2="sway" scale="20" xChannelSelector="R" yChannelSelector="G" result="moved"/>
 <feTurbulence type="fractalNoise" baseFrequency=".10" numOctaves="3" seed="7" result="grain"/>
-<feDisplacementMap in="SourceGraphic" in2="grain" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+<feDisplacementMap in="moved" in2="grain" scale="3" xChannelSelector="R" yChannelSelector="G"/>
 </filter></defs>
 <g fill="none" stroke="white" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#pencil)">
 <g clip-path="url(#lids)">

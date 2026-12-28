@@ -21,11 +21,12 @@
   };
 
   // Bumps lie at fixed places along the road, about this many art pixels apart. A wheel rides up a
-  // pixel as one passes under it, the front wheel first. The body sits on springs: each axle's end of
-  // it is pushed up after its wheel, comes down past its resting height and settles, and pulls the
-  // other end a little the opposite way, so the body pitches. Heights are in art pixels.
+  // pixel as one passes under it, the front wheel first. The body is heavy and sits on springs: its
+  // end over that wheel follows a moment later, is up a pixel only briefly, then comes down a pixel
+  // below its resting height and stays there longer before it settles. Each end is always a whole
+  // pixel up, level or down, so a tilted body holds still between moves. Times are in seconds.
   const BUMPS = 1500;
-  const SPRING = { swing: 1.75, period: .7, fade: .55, across: -.3, wheelUp: .08 };
+  const SPRING = { wheelUp: .08, lag: .07, up: .14, level: .06, down: .34 };
 
   const NAMES = { dawn: 'Dawn.', day: 'Day.', sunset: 'Sunset.', night: 'Night.' };
 
@@ -100,14 +101,16 @@
         if (bump <= at) return (at - bump) / SPEED;
       }
     };
-    const push = since => SPRING.swing * Math.exp(-since / SPRING.fade) * Math.sin(2 * Math.PI * since / SPRING.period);
+    // How high the body's end over a wheel stands, this long after that wheel met a bump.
+    const push = since => {
+      const { lag, up, level, down } = SPRING;
+      return since < lag ? 0 : since < lag + up ? 1 : since < lag + up + level ? 0 : since < lag + up + level + down ? -1 : 0;
+    };
     const drawCar = () => {
       const car = scene.cars[state.car];
       const since = car.wheels.map(([wx]) => sinceBump(car.x + wx + car.wheelSize / 2));
-      const [rear, front] = since.map(push);
       const turn = Math.floor(state.road / car.tyre / (2 * Math.PI) * car.frames) % car.frames;
-      carOn(work, car, car.x, car.y, turn, since.map(time => time < SPRING.wheelUp ? 1 : 0),
-        [rear + SPRING.across * front, front + SPRING.across * rear]);
+      carOn(work, car, car.x, car.y, turn, since.map(time => time < SPRING.wheelUp ? 1 : 0), since.map(push));
     };
     // Each car's outline in black, to cast as its shadow.
     const outlines = Object.fromEntries(Object.entries(scene.cars).map(([name, car]) => {
