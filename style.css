@@ -109,6 +109,8 @@ nav a:hover,nav a[aria-current=page]{background-size:100% 2px}
 .is-pixel img{position:absolute;max-width:none;object-fit:fill;image-rendering:pixelated}
 .plate-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:none}
 .plate-pair img{aspect-ratio:1;object-fit:cover}
+/* art-pixel.js sizes a pixel picture to the element around it, so beside another picture it needs its own square. */
+.plate-pixel{display:block;aspect-ratio:1!important}
 .plate-stack{display:flex;flex-direction:column;gap:8px}
 .plate-stack img{width:100%;display:block}
 .entry-copy{display:flex;flex-direction:column;align-items:flex-start;gap:14px;max-width:520px}
@@ -121,9 +123,8 @@ nav a:hover,nav a[aria-current=page]{background-size:100% 2px}
 .facts dt{font:500 var(--label)/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
 
 /* Plugin list */
-.page-links,.teaser{display:flex;flex-wrap:wrap;gap:28px}
+.page-links{display:flex;flex-wrap:wrap;gap:28px}
 .page-links{margin:-12px 0 clamp(40px,5vw,72px)}
-.teaser{padding-bottom:8px}
 .list-head{display:flex;justify-content:space-between;border-top:2px solid var(--ink);padding:14px 0}
 .list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr) minmax(0,6fr) minmax(0,2fr);column-gap:var(--gap);align-items:baseline;padding:16px 0;border-top:1px solid var(--rule);transition:background .2s}
 .list li:last-child{border-bottom:1px solid var(--rule)}
