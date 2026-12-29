@@ -9,10 +9,14 @@
   --display:Archivo,'Arial Black',Impact,sans-serif;--sans:Geist,system-ui,sans-serif;--mono:GeistMono,ui-monospace,Menlo,monospace;
   --gutter:clamp(16px,4vw,56px);--gap:clamp(16px,2vw,28px);
   --ease:cubic-bezier(.2,.7,.2,1);
+  /* Type scale. Every size on the site is one of these, apart from the two oversized marks (the home wordmark and the Art title) and a few arrow and tick glyphs. */
+  --h1:clamp(40px,8vw,112px);--h2:clamp(36px,6vw,92px);--h3:clamp(32px,3.6vw,56px);--h4:clamp(22px,2.2vw,32px);--h5:clamp(18px,1.6vw,22px);--h6:15px;
+  --lead-l:clamp(24px,2.6vw,36px);--lead:clamp(20px,1.8vw,26px);--text-l:18px;--text:17px;--text-s:15px;--text-xs:13px;
+  --label:12px;--label-s:11px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--text)/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0}
 ol,ul{padding:0;list-style:none}
 a{color:inherit;text-decoration:none}
@@ -23,10 +27,10 @@ img{display:block;max-width:100%;height:auto}
 .skip:focus{top:12px}
 
 /* Shared marks */
-.label,.code{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.label,.code{font:500 var(--label)/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 .label{color:var(--ink-2)}
 .code{color:var(--ink)}
-.status{display:inline-flex;align-items:center;gap:8px;font:500 12px/1.4 var(--mono);letter-spacing:.04em;color:var(--ink-2)}
+.status{display:inline-flex;align-items:center;gap:8px;font:500 var(--label)/1.4 var(--mono);letter-spacing:.04em;color:var(--ink-2)}
 .status i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink)}
 .status.live{color:var(--signal-ink)}
 .status.live i{background:var(--signal);border-color:var(--signal)}
@@ -35,10 +39,10 @@ img{display:block;max-width:100%;height:auto}
 
 /* Top bar */
 .bar{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:18px var(--gutter);border-bottom:1px solid var(--ink)}
-.brand{display:flex;align-items:center;gap:12px;font:15px/1 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.brand{display:flex;align-items:center;gap:12px;font:var(--h6)/1 var(--display);text-transform:uppercase;letter-spacing:.01em}
 .brand img{width:40px;height:40px;flex-shrink:0}
 .brand{flex-shrink:0}
-nav{display:flex;gap:clamp(16px,2.4vw,36px);min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none;font-size:15px;font-weight:500}
+nav{display:flex;gap:clamp(16px,2.4vw,36px);min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none;font-size:var(--text-s);font-weight:500}
 nav::-webkit-scrollbar{display:none}
 nav a{padding:6px 0;background:linear-gradient(var(--signal),var(--signal)) 0 100%/0 2px no-repeat;transition:background-size .3s var(--ease)}
 nav a:hover,nav a[aria-current=page]{background-size:100% 2px}
@@ -72,8 +76,8 @@ nav a:hover,nav a[aria-current=page]{background-size:100% 2px}
 /* The list ends short of the eye's left corner, which sits about 50vw in at mid widths. */
 .doors{max-width:min(640px,calc(48vw - var(--gutter)));border-top:1px solid var(--ink);animation:fade .8s .35s both}
 .doors a{display:grid;grid-template-columns:44px 1fr auto 32px;align-items:baseline;gap:12px;padding:13px 0;border-bottom:1px solid var(--ink);background:linear-gradient(var(--ink),var(--ink)) 0 0/0 100% no-repeat;transition:background-size .45s var(--ease),color .2s,padding .3s var(--ease)}
-.door-name{font:clamp(22px,2.2vw,30px)/1 var(--display);text-transform:uppercase}
-.door-count{font:13px var(--mono);color:var(--ink-2);transition:color .2s}
+.door-name{font:var(--h4)/1 var(--display);text-transform:uppercase}
+.door-count{font:var(--label) var(--mono);color:var(--ink-2);transition:color .2s}
 .arrow{font-size:22px;text-align:right;transition:transform .3s var(--ease)}
 .doors a:hover,.doors a:focus-visible{background-size:100% 100%;color:var(--paper);padding-left:14px;outline-offset:0}
 .doors a:hover .code,.doors a:hover .door-count,.doors a:focus-visible .code,.doors a:focus-visible .door-count{color:var(--rule)}
@@ -88,9 +92,9 @@ nav a:hover,nav a[aria-current=page]{background-size:100% 2px}
 .part-rail,.part-body{border-top:2px solid var(--ink);padding-top:clamp(32px,3.6vw,52px)}
 .part-rail{display:flex;flex-direction:column;align-items:center;gap:18px}
 .part-rail .code{color:var(--signal-ink)}
-.rail-title{position:sticky;top:24px;writing-mode:vertical-rl;transform:rotate(180deg);font:clamp(48px,6vw,104px)/.82 var(--display);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;color:var(--ink-2)}
+.rail-title{position:sticky;top:24px;writing-mode:vertical-rl;transform:rotate(180deg);font:var(--h2)/.82 var(--display);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;color:var(--ink-2)}
 @supports (-webkit-text-stroke:1px){.rail-title{color:transparent;-webkit-text-stroke:1px var(--ink-2)}}
-.part-intro{max-width:46ch;margin-bottom:clamp(28px,4vw,56px);color:var(--ink-2);font-size:18px}
+.part-intro{max-width:46ch;margin-bottom:clamp(28px,4vw,56px);color:var(--ink-2);font-size:var(--text-l)}
 
 .entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,6fr) minmax(0,5fr);column-gap:var(--gap);padding:clamp(24px,3vw,36px) 0 clamp(40px,5vw,72px);border-top:1px solid var(--rule)}
 /* The section gap below already spaces the last entry; its own bottom padding would double it. */
@@ -108,13 +112,13 @@ nav a:hover,nav a[aria-current=page]{background-size:100% 2px}
 .plate-stack{display:flex;flex-direction:column;gap:8px}
 .plate-stack img{width:100%;display:block}
 .entry-copy{display:flex;flex-direction:column;align-items:flex-start;gap:14px;max-width:520px}
-.entry-copy h3{font:clamp(34px,3.6vw,56px)/.95 var(--display);text-transform:uppercase;letter-spacing:-.02em}
-.pitch{font-size:clamp(20px,1.8vw,26px);line-height:1.3;font-weight:500;letter-spacing:-.01em}
+.entry-copy h3{font:var(--h3)/.95 var(--display);text-transform:uppercase;letter-spacing:-.02em}
+.pitch{font-size:var(--lead);line-height:1.3;font-weight:500;letter-spacing:-.01em}
 .entry-copy p:not(.pitch):not(.label){color:var(--ink-2)}
-.entry-copy .note{font:13px var(--mono);color:var(--ink);border-top:1px solid var(--rule);padding-top:14px;align-self:stretch}
+.entry-copy .note{font:var(--label) var(--mono);color:var(--ink);border-top:1px solid var(--rule);padding-top:14px;align-self:stretch}
 .facts{align-self:stretch;border-top:1px solid var(--rule);padding-top:14px}
-.facts div{display:grid;grid-template-columns:110px 1fr;gap:12px;font-size:15px}
-.facts dt{font:500 12px/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.facts div{display:grid;grid-template-columns:110px 1fr;gap:12px;font-size:var(--text-s)}
+.facts dt{font:500 var(--label)/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
 
 /* Plugin list */
 .page-links,.teaser{display:flex;flex-wrap:wrap;gap:28px}
@@ -125,19 +129,19 @@ nav a:hover,nav a[aria-current=page]{background-size:100% 2px}
 .list li:last-child{border-bottom:1px solid var(--rule)}
 .list li:hover{background:var(--paper-2)}
 .list li:hover .code{color:var(--signal-ink)}
-.list strong{font:19px/1.2 var(--display);text-transform:uppercase}
+.list strong{font:var(--h5)/1.2 var(--display);text-transform:uppercase}
 .list span:not(.code){color:var(--ink-2)}
-.list em{font:normal 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);text-align:right}
+.list em{font:normal var(--label) var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);text-align:right}
 
 /* Studio + footer */
 .studio{padding-bottom:clamp(64px,9vw,128px)}
 .studio-body>*{max-width:34ch}
-.studio-body .pitch{font-size:clamp(26px,3vw,42px);line-height:1.2;max-width:28ch}
+.studio-body .pitch{font-size:var(--lead-l);line-height:1.2;max-width:28ch}
 .studio-body>p:not(.pitch){margin-top:20px;color:var(--ink-2)}
 .links{display:flex;gap:28px;margin-top:32px}
 footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:22px var(--gutter);border-top:1px solid var(--rule)}
 footer .label{color:var(--ink-2)}
-.footer-links{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;font-weight:500}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:var(--text-s);font-weight:500}
 .footer-links a:hover{color:var(--signal)}
 
 /* Motion */
@@ -159,21 +163,20 @@ footer .label{color:var(--ink-2)}
   .part{grid-template-columns:1fr}
   .part-rail{flex-direction:row;align-items:baseline;gap:14px}
   .part-body{border-top:0;padding-top:24px}
-  .rail-title{position:static;writing-mode:horizontal-tb;transform:none;font-size:clamp(40px,10vw,72px)}
+  .rail-title{position:static;writing-mode:horizontal-tb;transform:none}
   .list li{grid-template-columns:52px 1fr;row-gap:4px}
   .list li span:not(.code),.list em{grid-column:2;text-align:left}
 }
 @media (max-width:600px){
-  body{font-size:16px}
+  :root{--text:16px}
   .bar{padding-top:14px;padding-bottom:14px}
   .nav-out{display:none}
-  nav{gap:16px;font-size:14px}
+  nav{gap:16px}
   /* The panel lines up with the right edge, so it stays on the screen. */
   .nav-menu{position:static}
   .nav-panel{left:auto;right:0}
   .doors a{grid-template-columns:34px 1fr 24px}
   .door-count{display:none}
-  .rail-title{font-size:clamp(32px,10vw,56px)}
   /* Each header link is tall enough to tap; the underline keeps its place under the text. */
   .bar{padding-top:10px;padding-bottom:10px}
   .bar nav{align-items:center}

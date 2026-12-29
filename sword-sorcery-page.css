@@ -8,16 +8,13 @@
 .ss-logo{--ss-logo-size:clamp(56px,9vw,128px);margin:0;-webkit-user-select:none;user-select:none}
 .ss-logo img{display:block;width:calc(var(--ss-logo-size) * 3.65);max-width:100%;height:auto}
 
-/* Hero: the game's landing video behind the wordmark and hook, masked so it fades into the page.
+/* Hero: the game's landing video behind the wordmark and hook. It runs edge to edge and is cut off square
+   on the rule above the facts. The video and the copy share one grid cell, so the picture is as tall as the copy.
    The poster is also the box's background, so reduced motion and no-video still show the art. */
-.ss-hero{position:relative;isolation:isolate;padding:0 var(--gutter) clamp(40px,5vw,72px)}
-.ss-bg{position:absolute;z-index:-1;top:0;left:0;right:0;height:min(88svh,820px);background:url('assets/sword-sorcery/key-art.webp') 50% 60%/cover no-repeat;
-  -webkit-mask-image:linear-gradient(to bottom,#000 45%,transparent 96%),linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);
-  -webkit-mask-composite:source-in;
-  mask-image:linear-gradient(to bottom,#000 45%,transparent 96%),linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);
-  mask-composite:intersect}
-.ss-bg video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
-.ss-hero-copy{display:flex;flex-direction:column;justify-content:flex-end;min-height:min(72svh,660px);padding-top:clamp(20px,3vw,32px)}
+.ss-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);padding:0 var(--gutter) clamp(40px,5vw,72px)}
+.ss-bg{grid-area:1/1;position:relative;z-index:-1;min-height:0;margin:0 calc(var(--gutter) * -1);overflow:hidden;background:url('assets/sword-sorcery/key-art.webp') 50% 60%/cover no-repeat}
+.ss-bg video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.ss-hero-copy{grid-area:1/1;display:flex;flex-direction:column;justify-content:flex-end;min-height:min(72svh,660px);padding:clamp(20px,3vw,32px) 0 clamp(28px,4vw,48px)}
 .ss-hero-copy .ss-crumbs{margin-bottom:auto}
 .ss-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
 .ss-crumbs>a.label:hover{color:var(--signal)}
@@ -28,13 +25,13 @@
 .ss-button{display:inline-flex;align-items:center;gap:8px;padding:16px 24px;background:var(--signal);color:var(--paper);font-weight:700;transition:background .2s}
 .ss-button:hover{background:var(--ink)}
 .ss-button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.ss-info{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gap);margin-top:clamp(28px,4vw,48px);padding-top:24px;border-top:1px solid var(--rule)}
-.ss-info dt{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
-.ss-info dd{margin-top:6px;font-size:15px;line-height:1.4}
+.ss-info{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--gap);padding-top:24px;border-top:1px solid var(--rule)}
+.ss-info dt{font:500 var(--label)/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.ss-info dd{margin-top:6px;font-size:var(--text-s);line-height:1.4}
 
 /* Rail titles sized so even the longest one, "Making it", fits beside its section's content.
    A taller title stretches the section and adds empty space above the next divider. */
-@media (min-width:901px){.ss-page .rail-title{font-size:clamp(44px,4.4vw,64px)}}
+@media (min-width:901px){.ss-page .rail-title{font-size:var(--h3)}}
 
 /* Sections: copy left, one picture right */
 .ss-row{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);column-gap:var(--gap);align-items:start}
@@ -42,7 +39,7 @@
 .ss-copy{display:flex;flex-direction:column;align-items:flex-start;gap:14px;max-width:60ch}
 .ss-copy p,.ss-copy dd,.ss-copy li{color:var(--ink-2)}
 .ss-copy strong{color:var(--ink);font-weight:600}
-.ss-copy h3{font:clamp(18px,1.6vw,22px)/1.1 var(--display);text-transform:uppercase;letter-spacing:-.01em;color:var(--ink);margin-top:10px}
+.ss-copy h3{font:var(--h5)/1.1 var(--display);text-transform:uppercase;letter-spacing:-.01em;color:var(--ink);margin-top:10px}
 .ss-plate img{width:100%}
 .ss-sticky{position:sticky;top:24px}
 /* Rows stack inside a section; a flipped row puts its picture on the left, so the page alternates. */
@@ -57,19 +54,19 @@
 .ss-zones ol{border-top:1px solid var(--rule)}
 .ss-zones li{display:grid;grid-template-columns:7.5rem minmax(0,1fr) 3.5rem;align-items:center;column-gap:12px;min-height:52px;border-bottom:1px dashed var(--rule)}
 .ss-zones li.ss-zone-you{border-bottom:0;border-top:1px solid var(--ink-2)}
-.ss-zone-name{font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.ss-zone-name{font:500 var(--label-s)/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
 .ss-zone-tokens{display:flex;justify-content:center;gap:8px}
-.ss-zone-ft{font:500 11px/1.3 var(--mono);letter-spacing:.06em;color:var(--ink-2);text-align:right}
+.ss-zone-ft{font:500 var(--label-s)/1.3 var(--mono);letter-spacing:.06em;color:var(--ink-2);text-align:right}
 .ss-tok{display:inline-block;width:18px;height:18px;background:#d9763c}
 .ss-tok-you{background:var(--ink)}
 /* Making it figures: the number heads the figure, and each picture has its own
    caption under it, led by its part label (1a, 1b) as in a book plate. */
 .ss-page .ss-plate{background:none}
-.ss-fig-n{display:flex;align-items:center;gap:12px;grid-column:1/-1;padding:0 0 14px;font:500 11px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--signal-ink)}
+.ss-fig-n{display:flex;align-items:center;gap:12px;grid-column:1/-1;padding:0 0 14px;font:500 var(--label-s)/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--signal-ink)}
 .ss-fig-n::after{content:"";flex:1;border-top:1px solid var(--rule)}
 .ss-pic img{display:block;width:100%}
-.ss-cap{display:flex;align-items:baseline;gap:10px;margin-top:10px;padding-top:8px;border-top:1px solid var(--rule);font:12.5px/1.45 var(--sans);color:var(--ink-2)}
-.ss-part{flex:none;font:500 11px/1 var(--mono);letter-spacing:.06em;color:var(--signal-ink)}
+.ss-cap{display:flex;align-items:baseline;gap:10px;margin-top:10px;padding-top:8px;border-top:1px solid var(--rule);font:var(--text-xs)/1.45 var(--sans);color:var(--ink-2)}
+.ss-part{flex:none;font:500 var(--label-s)/1 var(--mono);letter-spacing:.06em;color:var(--signal-ink)}
 .ss-pic+.ss-pic{margin-top:0}
 
 
@@ -78,14 +75,14 @@
    of two paths; a bracket marks the loop between the main model and the engine. */
 .ss-flow{margin:0;max-width:520px;--line:rgba(243,234,208,.38)}
 .ss-flow-key{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 20px}
-.ss-flow-key span{display:flex;align-items:center;gap:9px;font:500 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.ss-flow-key span{display:flex;align-items:center;gap:9px;font:500 var(--label-s)/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
 .ss-mark{display:inline-block;flex:none;width:11px;height:11px}
 .ss-k-you .ss-mark{border:1px solid var(--ink);border-radius:50%}
 .ss-k-model .ss-mark{background:#d9763c;transform:rotate(45deg) scale(.85)}
 .ss-k-code .ss-mark{background:var(--ink)}
-.ss-node{position:relative;display:grid;grid-template-columns:11px minmax(0,1fr);column-gap:10px;padding:9px 10px;border:1px solid var(--rule);background:#161514;font:13px/1.4 var(--sans);color:var(--ink-2)}
+.ss-node{position:relative;display:grid;grid-template-columns:11px minmax(0,1fr);column-gap:10px;padding:9px 10px;border:1px solid var(--rule);background:#161514;font:var(--text-xs)/1.4 var(--sans);color:var(--ink-2)}
 .ss-node .ss-mark{grid-row:1/3;margin-top:2px}
-.ss-node b{font:500 11px/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink)}
+.ss-node b{font:500 var(--label-s)/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--ink)}
 .ss-node.ss-k-code{border-color:rgba(243,234,208,.45)}
 .ss-node.ss-k-code>span{color:var(--ink)}
 /* Lines: every item after the first hangs from a short line above it. */
@@ -95,7 +92,7 @@
 .ss-col ol>li+li{margin-top:14px}
 .ss-turn>li{position:relative}
 /* Forks: a bar across the two columns, a stub down to each, and a bar back together below. */
-.ss-fork-label{position:absolute;top:-16px;left:calc(50% + 10px);font:500 10px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.ss-fork-label{position:absolute;top:-16px;left:calc(50% + 10px);font:500 var(--label-s)/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
 .ss-cols{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
 .ss-cols::before,.ss-cols::after{content:"";position:absolute;left:calc(25% - 3px);right:calc(25% - 3px);border-top:1px solid var(--line)}
 .ss-cols::before{top:0}
@@ -108,13 +105,13 @@
 .ss-fork-end .ss-col::after{display:none}
 .ss-col-bg::before{border-left-style:dashed}
 .ss-col-bg .ss-node{border-style:dashed}
-.ss-col-label{align-self:center;margin-bottom:6px;font:500 10px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--signal-ink)}
+.ss-col-label{align-self:center;margin-bottom:6px;font:500 var(--label-s)/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--signal-ink)}
 .ss-col-label+ol{position:relative}
 /* The loop: a bracket on the right joins the main model and the engine. */
 .ss-loop{position:relative;padding-right:16px}
 .ss-loop>ol>li+li{margin-top:14px}
 .ss-loop::after{content:"";position:absolute;right:2px;top:18px;bottom:44px;width:8px;border:1px solid #d9763c;border-left:0}
-.ss-loop-label{display:block;margin-top:8px;font:500 10px/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--signal-ink)}
+.ss-loop-label{display:block;margin-top:8px;font:500 var(--label-s)/1.35 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--signal-ink)}
 
 /* Making it: the art, then a hero card and a scene title from the game, small, as examples. */
 .ss-visuals{display:flex;flex-direction:column;gap:clamp(24px,3vw,36px)}
@@ -127,22 +124,22 @@
    The words Yes and No stay in the markup for screen readers; the marks are drawn over them. */
 .ss-checks table{width:100%;border-collapse:collapse;table-layout:fixed}
 .ss-checks th,.ss-checks td{padding:18px 8px;border-bottom:1px solid var(--rule);vertical-align:middle}
-.ss-checks thead th{padding:0 8px 14px;font:500 11px/1.35 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);text-align:center;vertical-align:bottom}
+.ss-checks thead th{padding:0 8px 14px;font:500 var(--label-s)/1.35 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);text-align:center;vertical-align:bottom}
 .ss-checks thead td{width:44%;padding:0}
-.ss-checks tbody th{padding-left:0;text-align:left;font:clamp(15px,1.3vw,18px)/1.15 var(--display);text-transform:uppercase;letter-spacing:-.01em;font-weight:400;color:var(--ink-2)}
-.ss-checks tbody th small{display:block;margin-top:6px;font:500 11px/1.4 var(--mono);letter-spacing:.04em;text-transform:none;color:var(--ink-2)}
+.ss-checks tbody th{padding-left:0;text-align:left;font:var(--h6)/1.15 var(--display);text-transform:uppercase;letter-spacing:-.01em;font-weight:400;color:var(--ink-2)}
+.ss-checks tbody th small{display:block;margin-top:6px;font:500 var(--label-s)/1.4 var(--mono);letter-spacing:.04em;text-transform:none;color:var(--ink-2)}
 .ss-checks td{position:relative;text-align:center;font-size:0;color:transparent}
 .ss-checks td::after{position:absolute;inset:0;display:grid;place-items:center;font:700 22px/1 var(--sans)}
 .ss-checks td.yes::after{content:"✓";color:var(--ink)}
 .ss-checks td.no::after{content:"–";color:var(--ink-2);opacity:.45;font-weight:400}
-.ss-checks .ss-this th{color:var(--signal-ink);font-size:clamp(17px,1.5vw,21px)}
+.ss-checks .ss-this th{color:var(--signal-ink);font-size:var(--h5)}
 .ss-checks .ss-this th,.ss-checks .ss-this td{border-top:2px solid var(--signal);border-bottom:2px solid var(--signal)}
 .ss-checks .ss-this th{padding-left:14px;border-left:2px solid var(--signal)}
 .ss-checks .ss-this td:last-child{border-right:2px solid var(--signal)}
 .ss-checks .ss-this td.yes::after{color:var(--signal-ink)}
 @media (max-width:600px){
   .ss-checks thead td{width:40%}
-  .ss-checks thead th{font-size:10px;padding:0 4px 12px}
+  .ss-checks thead th{padding:0 4px 12px}
   .ss-checks td{padding:16px 4px}
 }
 
@@ -153,7 +150,7 @@
 .ss-records dl{margin-top:12px}
 .ss-records dl div{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:12px;padding:14px 0;border-top:1px solid var(--rule)}
 .ss-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap);max-width:none}
-.ss-records dt{font:500 12px/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--signal-ink)}
+.ss-records dt{font:500 var(--label)/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--signal-ink)}
 
 
 /* So far: a unit chart of the game's content, one square per entry, in the game's ember. */
@@ -161,18 +158,18 @@
 .ss-units dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px var(--gap)}
 @media (max-width:1100px){.ss-units dl{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .ss-units dl>div{display:grid;grid-template-columns:minmax(0,1fr);row-gap:4px}
-.ss-units dt{font:500 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.ss-units dt{font:500 var(--label-s)/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
 .ss-units dd{display:flex;flex-direction:column;gap:10px}
-.ss-unit-n{font:clamp(26px,2.6vw,36px)/.9 var(--display);color:var(--ink)}
+.ss-unit-n{font:var(--h4)/.9 var(--display);color:var(--ink)}
 .ss-units svg{display:block;width:100%;max-width:400px;height:auto;fill:#d9763c}
 .ss-units .ss-cap{margin-top:24px}
 /* So far: the lessons in three columns */
 .ss-lessons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px var(--gap);border-top:1px solid var(--rule);padding-top:24px}
-.ss-lessons h3{grid-column:1/-1;margin:0;font:clamp(18px,1.6vw,22px)/1.1 var(--display);text-transform:uppercase;letter-spacing:-.01em;color:var(--ink)}
-.ss-lessons h4{margin:0 0 8px;font:600 16px/1.35 var(--sans);color:var(--ink)}
+.ss-lessons h3{grid-column:1/-1;margin:0;font:var(--h5)/1.1 var(--display);text-transform:uppercase;letter-spacing:-.01em;color:var(--ink)}
+.ss-lessons h4{margin:0 0 8px;font:600 var(--text)/1.35 var(--sans);color:var(--ink)}
 .ss-lessons p{color:var(--ink-2)}
 .ss-copy .page-links{margin:0 0 6px}
-.ss-legal{font:13px/1.7 var(--mono)}
+.ss-legal{font:var(--label)/1.7 var(--mono)}
 
 @media (max-width:1100px){.ss-info{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:900px){
@@ -182,13 +179,20 @@
   .ss-units dl{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ss-sticky{position:static}
   .ss-zones{margin-top:0}
-  .ss-bg{height:min(78svh,640px);background-position:62% 60%;-webkit-mask-image:linear-gradient(to bottom,#000 45%,transparent 96%);mask-image:linear-gradient(to bottom,#000 45%,transparent 96%)}
+  /* On a narrow screen the picture is bright behind the hook, so it stops under the wordmark and the hook sits on the page below it. */
+  .ss-hero{grid-template-rows:minmax(min(38svh,300px),auto) auto auto auto}
+  .ss-hero-copy{display:contents}
+  .ss-bg{grid-area:1/1/3/2;background-position:62% 60%}
   .ss-bg video{object-position:62% 60%}
-  .ss-hero-copy{min-height:min(66svh,540px)}
+  .ss-hero .ss-crumbs{grid-area:1/1;align-self:start;padding-top:clamp(20px,3vw,32px)}
+  .ss-hero .ss-logo{grid-area:2/1;padding-bottom:clamp(20px,4vw,32px)}
+  .ss-intro{grid-area:3/1}
+  .ss-hero .pitch{text-shadow:none}
+  .ss-info{grid-area:4/1;margin-top:clamp(28px,4vw,48px)}
 }
 @media (max-width:600px){
   .ss-logo{--ss-logo-size:clamp(48px,15vw,72px)}
-  .ss-page .rail-title{font-size:clamp(28px,8.5vw,44px)}
+  .ss-page .rail-title{font-size:var(--h3)}
   .ss-info{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}
   .ss-button{width:100%;justify-content:center}
   .ss-records dl div{grid-template-columns:1fr;row-gap:4px}
